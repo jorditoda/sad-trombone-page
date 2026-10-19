@@ -14,7 +14,7 @@ function SingleScreenshot({ scrollYProgress, index, totalCount, src }: Props) {
       const i = totalCount - index;
       const transformer = transform(
         [(i - 1) / totalCount, i / totalCount],
-        [0, 1]
+        [0, 1],
       );
       return -transformer(y) * 100 + "%";
     }
@@ -25,7 +25,7 @@ function SingleScreenshot({ scrollYProgress, index, totalCount, src }: Props) {
       const i = totalCount - index;
       const transformer = transform(
         [(i - 1) / totalCount, i / totalCount],
-        [0, 1]
+        [0, 1],
       );
       return -transformer(y) * 100 + "%";
     }
@@ -34,7 +34,7 @@ function SingleScreenshot({ scrollYProgress, index, totalCount, src }: Props) {
   return (
     <motion.img
       src={src}
-      alt={`screenshot ${index}`}
+      alt={`Sad Trombone app screenshot ${index + 1} of ${totalCount}`}
       style={{ translateX: x, translateY: y, scale: 1 }}
       className="absolute overflow-hidden w-full h-full"
     />

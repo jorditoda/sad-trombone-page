@@ -1,20 +1,22 @@
 import type { TemplateConfig } from "./configType";
 
+/**
+ * Single source of truth for every piece of content shown on the site.
+ * Comments stay in English like the rest of the codebase.
+ */
 const templateConfig: TemplateConfig = {
   name: "Sad Trombone",
   seo: {
-    title: "Download Sad Trombone",
-    description: "Sad Trombone",
+    title: "Sad Trombone — The Classic Fail Sound",
+    description:
+      'The saddest fail sound, one tap away. Download Sad Trombone for free on Google Play and play the legendary trombone "wah wah wah" wherever you go.',
   },
-  // Draws grid behind main container
-  backgroundGrid: false,
   logo: "/logo.png",
+  ogImage: "/og.png",
   theme: "corporate",
-  // Forces theme to be chosen above, no matter what user prefers
+  backgroundGrid: false,
   forceTheme: false,
-  // Shows switch to toggle between dark and light modes
   showThemeSwitch: true,
-//   appStoreLink: "https://apps.apple.com/us/app/pointer-pointer/id6743094753",
   googlePlayLink:
     "https://play.google.com/store/apps/details?id=com.stormfkrs.sadtrombone",
   footer: {
@@ -23,35 +25,20 @@ const templateConfig: TemplateConfig = {
       cookiesPolicy: true,
       privacyPolicy: true,
     },
-    socials: {
-//       instagram: "https://instagram.com/google",
-//       facebook: "https://facebook.com/google",
-//       twitter: "https://x.com/google",
-    },
-    links: [
-//       { href: "/#features", title: "Features" },
-//       { href: "/#how-it-works", title: "How it works" },
-//       { href: "/#pricing", title: "Pricing" },
-//       { href: "/#faq", title: "FAQ" },
-    ],
+    // Social profiles are optional: leave them empty to hide the icons row.
+    socials: {},
+    links: [],
   },
   topNavbar: {
     cta: "Get the app",
     disableWidthAnimation: false,
-    hideAppStore: false,
-    hideGooglePlay: false,
-    links: [
-//       { href: "/#features", title: "Features" },
-//       { href: "/#how-it-works", title: "How it works" },
-//       { href: "/#pricing", title: "Pricing" },
-//       { href: "/#faq", title: "FAQ" },
-    ],
+    // In-page links for the navbar (empty by default on this single section page).
+    links: [],
   },
   appBanner: {
     id: "app-banner",
     title: "Download Sad Trombone Today!",
-    subtitle:
-      "Use it for fun with your friends",
+    subtitle: "Free to play, made for laughs with your friends.",
     screenshots: [
       "/screenshots/1.png",
       "/screenshots/2.png",
@@ -60,187 +47,54 @@ const templateConfig: TemplateConfig = {
   },
   home: {
     seo: {
-      title: "Download Sad Trombone Mobile App",
-      description: "Download Sad Trombone Mobile App",
-    },
-    testimonials: {
-      id: "testimonials",
-      title: "Testimonials",
-      subtitle: "Check out a few of our customer stories",
-      cards: [
-        {
-          name: "Marta G.",
-          comment:
-            "I downloaded this app as a joke, but now I use it constantly. The sad trombone sound is crisp, hilarious, and absolutely flawless for every awkward moment. Simple, fast, and effective. A masterpiece of comedic timing.",
-        },
-        {
-          name: "Carlos H.",
-          comment:
-            "This app delivers exactly what it promises: a beautifully tragic sad trombone. The sound quality is amazing, and it never fails to make my friends laugh. It’s become my go‑to reaction for everyday fails. Highly recommended.",
-        },
-        {
-          name: "Juan P.",
-          comment:
-            "I love how straightforward this app is. No ads, no clutter—just pure sad trombone perfection. It’s the ideal tool for adding a touch of dramatic disappointment to any situation. Five stars without hesitation.",
-        },
-//         {
-//           name: "Jose R.",
-//           comment:
-// "Esta app es perfecta para mantener entretenidos a mis hijos durante las salidas. Les encanta buscar los ítems que agregamos en el juego. La nueva función de Bingo añade una competencia sana y mucha diversión.",
-//  },
-//         {
-//           name: "Laura M.",
-//           comment:
-// "La simplicidad y el ingenio de ‘Like This’ me han sorprendido gratamente. Crear mis propias tarjetas de Bingo con ítems originales ha sido una experiencia única. ¡Gran trabajo con esta app!",
-// },
-      ],
-    },
-//     partners: {
-//       title: "As seen on",
-//       logos: [
-//         "/misc/companies/apple.svg",
-//         "/misc/companies/aws.svg",
-//         "/misc/companies/google.svg",
-//         "/misc/companies/tumblr.svg",
-//       ],
-//     },
-    howItWorks: {
-      id: "how-it-works",
-      title: "How it works",
-      subtitle:
-        "Explore our comprehensive step-by-step guide to understand how our process ensures seamless and effective results",
-      steps: [
-        {
-          title: "Install the App",
-          subtitle:
-            "Download and install the app on your device to get started quickly and easily.",
-          image: "/stock/03.webp",
-        },
-        {
-          title: "Click anywhere in the screen",
-          subtitle: "Click anywhere in the screen,",
-          image: "/screenshots/1.png",
-        },
-        {
-          title: "Sad trombone sound",
-          subtitle: "You will listen the famous failure sound performed by a trombone",
-          image: "/screenshots/4.png",
-        },
-//         {
-//           title: "Have fun",
-//           subtitle:
-//             "Play with your friends in a single game and beat them all",
-//           image: "/stock/04.webp",
-//         },
-//         {
-//           title: "Connect with Others",
-//           subtitle:
-//             "Start connecting with friends, colleagues, and like-minded individuals to expand your network and collaborate efficiently.",
-//           image: "/stock/05.webp",
-//         },
-      ],
-    },
-    features: {
-      id: "features",
-      title: "The unique sound you need",
-      subtitle:
-        "Elevate your lifestyle with our innovative mobile app, designed for seamless living",
-      cards: [
-        {
-          title: "Gif 🎨",
-          subtitle:
-            "The gif of a cata to make it internet-friendly",
-          icon: "/3D/rocket-front-color.webp",
-        },
-        {
-          title: "Sound 🎲",
-          subtitle:
-            "Most famous sound on the earth",
-          icon: "/3D/trophy-front-color.webp",
-        },
-//         {
-//           title: "Play and Discover 🔍",
-//           subtitle:
-//             "We encourage to explore your surroundings in a fun and exciting way. Every game is a unique adventure that turns everyday activities into thrilling treasure hunts.",
-//           icon: "/3D/notify-heart-front-color.webp",
-//         },
-//         {
-//           title: "Festive Experience ❄️🎄",
-//           subtitle:
-//             "Check the seasonal animations and themes, like the new falling snow animation, which add a magical and festive touch to the gaming experience, making every session special.",
-//           icon: "/3D/gift-front-color.webp",
-//         },
-      ],
-    },
-    faq: {
-      id: "faq",
-      title: "Frequently Asked Questions",
-      qa: [
-        {
-          question: "How does it work?",
-          answer:
-            "You just need to click anywhere in the screen and the sound will be emitted",
-            },
-        {
-          question: "Is the app difficult to install and set up?",
-          answer:
-            "No, our app is very easy to install and set up. You just need to download it from the app store and enjoy.",
-        },
-      ],
+      title: "Sad Trombone — Download the Free Fail Sound App",
+      description:
+        "Tap anywhere and hear the saddest trombone ever. The classic fail sound, free on Google Play.",
     },
     header: {
       headline: "Lots of laughs with Sad Trombone",
       subtitle:
-        "Have fun finding playing all day",
+        "The classic fail sound, one tap away. Have fun with it all day long.",
       screenshots: [
         "/screenshots/3.png",
         "/screenshots/2.png",
         "/screenshots/1.png",
       ],
-//       rewards: ["App of the year \n 1st", "Product of the day"],
-      usersDescription: "5000+ people already using the app",
+      usersDescription: "Join the fun — free on Google Play",
+      // Words 0 and 1 of the headline get the animated highlight.
       headlineMark: [0, 2],
     },
-    pricing: {
-      id: "pricing",
-      title: "Pricing",
-      subtitle: "Free to use",
-      actionText: "Download the app",
-      plans: [
+    howItWorks: {
+      id: "how-it-works",
+      title: "How it works",
+      subtitle: "Three simple steps to unleash the world's saddest trombone.",
+      steps: [
         {
-          title: "Free Plan",
-          price: "Free",
-          rows: ["Access all gauges"],
+          title: "Install the App",
+          subtitle:
+            "Download Sad Trombone for free from Google Play and open it.",
+          image: "/stock/03.webp",
         },
-//         {
-//           title: "Pro",
-//           price: "5.99€/month",
-//           featured: true,
-//           rows: [
-//             "Limitless games",
-//             "Extra functionalities",
-//             "Remove Ads",
-//           ],
-//         },
-//         {
-//           title: "Premium Plan",
-//           price: "22.99€/month",
-//           rows: [
-//             "Customized UI Games",
-//             "Public Games",
-//             "Personalized App",
-//             "Exclusive content",
-//           ],
-//         },
+        {
+          title: "Tap anywhere",
+          subtitle: "Tap anywhere on the screen to trigger the sound.",
+          image: "/screenshots/1.png",
+        },
+        {
+          title: "Sad trombone sound",
+          subtitle: "Hear the famous failure sound, performed by a trombone.",
+          image: "/screenshots/4.png",
+        },
       ],
     },
   },
   privacyPolicy: {
     seo: {
-      title: "Privacy Policy - Sad Trombone",
-      description: "Privacy Policy",
+      title: "Privacy Policy — Sad Trombone",
+      description:
+        "How Sad Trombone collects, uses and protects your information.",
     },
-    content: `**Privacy Policy**
+    content: `# Privacy Policy
 
 This privacy policy applies to the Sad Trombone app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as an Ad Supported service. This service is intended for use "AS IS".
 
@@ -317,8 +171,8 @@ This privacy policy page was generated by [App Privacy Policy Generator](https:/
   },
   cookiesPolicy: {
     seo: {
-      title: "Cookies Policy - Sad Trombone",
-      description: "Cookies Policy",
+      title: "Cookies Policy — Sad Trombone",
+      description: "How Sad Trombone uses cookies and similar technologies.",
     },
     content: `# Cookies Policy
 
@@ -326,7 +180,7 @@ This privacy policy page was generated by [App Privacy Policy Generator](https:/
 
 ## Introduction
 
-This Cookies Policy explains how Yapplic ("we," "our," or "us") uses cookies and similar technologies to recognize you when you visit our app, Like This (the "App"). It explains what these technologies are and why we use them, as well as your rights to control their use.
+This Cookies Policy explains how Yapplic ("we," "our," or "us") uses cookies and similar technologies to recognize you when you visit our app, Sad Trombone (the "App"). It explains what these technologies are and why we use them, as well as your rights to control their use.
 
 ## What Are Cookies?
 
@@ -388,10 +242,11 @@ info@yapplic.com
   },
   termsAndConditions: {
     seo: {
-      title: "Terms and conditions - Sad Trombone",
-      description: "Terms and conditions",
+      title: "Terms and Conditions — Sad Trombone",
+      description:
+        "The terms and conditions that govern the use of Sad Trombone.",
     },
-    content: `**Terms & Conditions**  
+    content: `# Terms & Conditions
 
 These terms and conditions apply to the Sad Trombone app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as an Ad Supported service.
 
@@ -433,7 +288,7 @@ If you have any questions or suggestions about the Terms and Conditions, please 
 * * *
 
 This Terms and Conditions page was generated by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
-  `,
+`,
   },
 };
 

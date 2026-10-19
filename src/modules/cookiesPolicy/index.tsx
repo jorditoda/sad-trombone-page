@@ -17,7 +17,11 @@ function CookiesPolicyPage({ config }: Props) {
       <main>
         <Navbar />
         <section className="max-w-screen-lg mx-auto py-4 px-4 md:py-16">
-          <Markdown className="prose">{cookiesPolicy.content}</Markdown>
+          {/* react-markdown v9 no longer accepts a className prop, so the
+              typography styles come from the wrapping div. */}
+          <div className="prose">
+            <Markdown>{cookiesPolicy.content}</Markdown>
+          </div>
         </section>
         <AppBanner />
         <Footer />

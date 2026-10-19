@@ -46,6 +46,8 @@ function Footer() {
                 transition={{ delay: 0.25 }}
                 className="w-8 h-8 hover:text-primary/50"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Sad Trombone on Facebook"
                 href={socials.facebook}
               >
                 <FacebookLogo />
@@ -60,6 +62,8 @@ function Footer() {
                 transition={{ delay: 0.5 }}
                 className="w-8 h-8 hover:text-primary/50"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Sad Trombone on Instagram"
                 href={socials.instagram}
               >
                 <InstagramLogo />
@@ -74,6 +78,8 @@ function Footer() {
                 transition={{ delay: 0.75 }}
                 className="w-8 h-8 hover:text-primary/50"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Sad Trombone on X (Twitter)"
                 href={socials.twitter}
               >
                 <TwitterLogo />

@@ -49,12 +49,18 @@ function Navbar() {
             "will-change-[border-radius,opacity] transition-all z-[-1] rounded-full absolute left-0 right-0 top-0 bottom-0 bg-base-100 shadow-xl",
             {
               "rounded-none": isMobileNavVisible,
-            }
+            },
           )}
         />
         <div className="navbar-start">
           <a href="/" className="flex items-center">
-            <img className="h-16" src={logo} alt="logo" />
+            <img
+              className="h-16"
+              src={logo}
+              alt={`${name} home`}
+              width="64"
+              height="64"
+            />
             <span className="font-bold mx-1 md:text-lg">{name}</span>
           </a>
         </div>
@@ -63,6 +69,7 @@ function Navbar() {
           <MenuToggle
             toggle={() => setIsMobileNavVisible((current) => !current)}
             isOpen={isMobileNavVisible}
+            controlsId="mobile-nav"
           />
         </div>
         <div className="navbar-end hidden font-semibold md:flex">
@@ -87,6 +94,7 @@ function Navbar() {
         </div>
       </motion.div>
       <AnimatedList
+        id="mobile-nav"
         listKey="mobile-navbar"
         listClassName="absolute bg-base-100 top-20 shadow-lg rounded-b-lg w-full px-4 flex flex-col gap-2 md:hidden"
         isVisible={isMobileNavVisible}
@@ -113,15 +121,31 @@ function Navbar() {
         >
           {googlePlayLink && (
             <li className="mb-2">
-              <a href={googlePlayLink} target="_blank">
-                <img className="h-12" src="/stores/google-play.svg" />
+              <a
+                href={googlePlayLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  className="h-12"
+                  alt="Get Sad Trombone on Google Play"
+                  src="/stores/google-play.svg"
+                  width="160"
+                  height="48"
+                />
               </a>
             </li>
           )}
           {appStoreLink && (
             <li className="mb-2">
-              <a href={appStoreLink} target="_blank">
-                <img className="h-12" src="/stores/app-store.svg" />
+              <a href={appStoreLink} target="_blank" rel="noopener noreferrer">
+                <img
+                  className="h-12"
+                  alt="Download Sad Trombone on the App Store"
+                  src="/stores/app-store.svg"
+                  width="160"
+                  height="48"
+                />
               </a>
             </li>
           )}

@@ -3,6 +3,8 @@ import { motion, type SVGMotionProps } from "framer-motion";
 interface Props {
   toggle: () => void;
   isOpen: boolean;
+  /** Id of the element controlled by this button (for aria-controls). */
+  controlsId?: string;
 }
 
 const Path = (props: SVGMotionProps<SVGElement>) => (
@@ -15,8 +17,13 @@ const Path = (props: SVGMotionProps<SVGElement>) => (
   />
 );
 
-const MenuToggle = ({ toggle, isOpen }: Props) => (
-  <button onClick={toggle}>
+const MenuToggle = ({ toggle, isOpen, controlsId }: Props) => (
+  <button
+    onClick={toggle}
+    aria-label="Toggle navigation menu"
+    aria-expanded={isOpen}
+    aria-controls={controlsId}
+  >
     <motion.svg
       initial={false}
       animate={isOpen ? "open" : "closed"}

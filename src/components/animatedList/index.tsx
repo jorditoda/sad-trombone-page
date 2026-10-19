@@ -5,6 +5,8 @@ interface Props extends PropsWithChildren {
   isVisible: boolean;
   listKey: string;
   listClassName?: string;
+  /** Optional DOM id, useful to wire aria-controls from the trigger button. */
+  id?: string;
 }
 
 const container = {
@@ -22,10 +24,17 @@ const container = {
   },
 } as const;
 
-function AnimatedList({ isVisible, children, listClassName, listKey }: Props) {
+function AnimatedList({
+  isVisible,
+  children,
+  listClassName,
+  listKey,
+  id,
+}: Props) {
   return (
     <motion.div
       key={listKey}
+      id={id}
       className={listClassName}
       initial="hidden"
       variants={container}

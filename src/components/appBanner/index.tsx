@@ -61,22 +61,34 @@ function AppBanner() {
             >
               {googlePlayLink && (
                 <li className="m-0 p-0">
-                  <a href={googlePlayLink}>
+                  <a
+                    href={googlePlayLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <img
                       className="h-14"
-                      alt="google play logo"
+                      alt="Get Sad Trombone on Google Play"
                       src="/stores/google-play.svg"
+                      width="180"
+                      height="56"
                     />
                   </a>
                 </li>
               )}
               {appStoreLink && (
                 <li className="m-0 p-0">
-                  <a href={appStoreLink}>
+                  <a
+                    href={appStoreLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <img
                       className="h-14"
-                      alt="app store logo"
+                      alt="Download Sad Trombone on the App Store"
                       src="/stores/app-store.svg"
+                      width="180"
+                      height="56"
                     />
                   </a>
                 </li>
@@ -114,7 +126,7 @@ function AppBanner() {
                   "h-[30rem]",
                   index === 0 && "relative z-20 block",
                   index === 1 && "absolute origin-bottom-left hidden xl:block",
-                  index === 2 && "absolute origin-bottom-right hidden xl:block"
+                  index === 2 && "absolute origin-bottom-right hidden xl:block",
                 )}
               >
                 <IphoneFrame src={src} />
@@ -122,7 +134,7 @@ function AppBanner() {
             ))}
           </motion.div>
         </div>
-        <Spill className="-translate-y-1"/>
+        <Spill className="-translate-y-1" />
       </motion.div>
     </motion.section>
   );

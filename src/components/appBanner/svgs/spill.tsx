@@ -4,7 +4,7 @@ interface Props {
 
 function Spill({ className }: Props) {
   return (
-    <svg className={className} viewBox="0 0 325 79">
+    <svg className={className} viewBox="0 0 325 79" aria-hidden="true">
       <defs>
         <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="ssspill-grad">
           <stop stopColor="oklch(var(--p))" stopOpacity="1" offset="55%" />

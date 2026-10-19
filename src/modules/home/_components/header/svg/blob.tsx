@@ -18,6 +18,7 @@ function SVGBlob({ className, scrollYProgress }: Props) {
       initial={{ scale: 0 }}
       animate={{ scale: 1 }}
       viewBox="0 0 800 800"
+      aria-hidden="true"
     >
       <defs>
         <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="a">

@@ -2,14 +2,13 @@ import { motion, useScroll } from "framer-motion";
 import { useContext, useRef } from "react";
 import { ConfigContext } from "../../../../utils/configContext";
 import SingleScreenshot from "./singleScreenshot";
-import SVGWave from "./svg/wave";
 import SVGBlob from "./svg/blob";
 
 function Header() {
   const {
     googlePlayLink,
     appStoreLink,
-    home: { header, partners },
+    home: { header },
   } = useContext(ConfigContext)!;
 
   const ref = useRef<HTMLDivElement>(null);
@@ -21,25 +20,12 @@ function Header() {
     <section id={header.id} className="relative pb-8 md:pb-4">
       <div className="max-w-screen-lg mx-auto py-4 px-4 md:py-16">
         <div className="flex flex-col md:flex-row">
-          <div className="flex flex-1 items-center md:items-start md:h-[300vh]">
+          {/* The text column used to be 300vh tall, which forced a huge
+              scroll on desktop. Its height now comes from its content; the
+              scroll of the section is driven by the phone column below. */}
+          <div className="flex flex-1 items-center md:items-start">
             <div className="static top-40 flex flex-col prose justify-center py-8 md:sticky md:h-[648px]">
-              <div className="flex flex-col gap-2 my-4 3xs:flex-row">
-                {header.rewards?.map((reward, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="flex items-center self-center h-8 md:h-12"
-                  >
-                    <img src="/misc/wreath-left.webp" className="h-full" />
-                    <p className="text-xs text-gray-500 whitespace-pre text-center">
-                      {reward}
-                    </p>
-                    <img src="/misc/wreath-right.webp" className="h-full" />
-                  </motion.div>
-                ))}
-              </div>
-              <motion.h2
+              <motion.h1
                 initial={{ opacity: 0, rotateZ: -10 }}
                 animate={{ opacity: 1, rotateZ: 0 }}
                 className="mt-0 mb-4 text-4xl md:text-6xl"
@@ -64,6 +50,7 @@ function Header() {
                         }}
                         transition={{ duration: 0.6, delay: 1 }}
                         className="w-0 h-full top-0 left-0 z-[-1] absolute inline-block bg-gradient-to-r from-primary/80 to-secondary/40 rounded-lg"
+                        aria-hidden="true"
                       />
                     </span>{" "}
                     {header.headline
@@ -74,7 +61,7 @@ function Header() {
                 ) : (
                   header.headline
                 )}
-              </motion.h2>
+              </motion.h1>
               <motion.p
                 initial={{ opacity: 0, x: -50 }}
                 animate={{ opacity: 0.7, x: 0 }}
@@ -91,22 +78,34 @@ function Header() {
               >
                 {googlePlayLink && (
                   <li className="m-0 p-0">
-                    <a href={googlePlayLink}>
+                    <a
+                      href={googlePlayLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       <img
                         className="h-14"
-                        alt="google play logo"
+                        alt="Get Sad Trombone on Google Play"
                         src="/stores/google-play.svg"
+                        width="180"
+                        height="56"
                       />
                     </a>
                   </li>
                 )}
                 {appStoreLink && (
                   <li className="m-0 p-0">
-                    <a href={appStoreLink}>
+                    <a
+                      href={appStoreLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       <img
                         className="h-14"
-                        alt="app store logo"
+                        alt="Download Sad Trombone on the App Store"
                         src="/stores/app-store.svg"
+                        width="180"
+                        height="56"
                       />
                     </a>
                   </li>
@@ -126,7 +125,9 @@ function Header() {
                         <div className="w-8">
                           <img
                             src={`/avatars/${index + 1}.webp`}
-                            alt={`app user ${index + 1}`}
+                            alt={`App user ${index + 1}`}
+                            width="32"
+                            height="32"
                           />
                         </div>
                       </motion.li>
@@ -144,7 +145,10 @@ function Header() {
               )}
             </div>
           </div>
-          <div className="min-h-[300vh] z-[-1]" ref={ref}>
+          {/* The scroll length below the sticky phone drives the screenshot
+              animation. Keep it short: it used to be 300vh, which made the
+              hero feel endless on desktop. */}
+          <div className="min-h-[80vh] z-[-1]" ref={ref}>
             <div className="flex justify-center sticky top-28 md:top-40">
               <SVGBlob
                 scrollYProgress={scrollYProgress}
@@ -175,7 +179,7 @@ function Header() {
                 </div>
                 <img
                   src="/misc/iphone-frame.webp"
-                  alt="iphone-frame"
+                  alt="Sad Trombone running on a phone"
                   className="relative z-10 h-full"
                 />
               </motion.div>
@@ -183,9 +187,6 @@ function Header() {
           </div>
         </div>
       </div>
-      {partners && (
-        <SVGWave className="absolute -bottom-1 left-0 right-0 -z-10" />
-      )}
     </section>
   );
 }

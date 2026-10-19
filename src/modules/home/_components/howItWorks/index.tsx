@@ -20,9 +20,11 @@ function HowItWorks() {
       className="overflow-hidden max-w-screen-lg mx-auto px-4 py-12"
     >
       <div className="mb-12 max-w-none flex flex-col items-center prose prose-lg text-center">
-        <h1 className="mb-3">
+        {/* Section title: the page already has its h1 in the header, so this
+            is an h2 to keep a single h1 per page. */}
+        <h2 className="mb-3">
           <AnimatedText text={howItWorks.title} />
-        </h1>
+        </h2>
         {howItWorks.subtitle && (
           <motion.p
             initial={{ y: "100%", opacity: 0 }}
@@ -45,7 +47,7 @@ function HowItWorks() {
               "text-primary relative flex flex-col rounded-md md:flex-row",
               {
                 "md:flex-row-reverse": index % 2 === 0,
-              }
+              },
             )}
           >
             {index < howItWorks!.steps.length - 1 && (
@@ -106,7 +108,9 @@ function HowItWorks() {
               <img
                 className="rounded-3xl lg:w-[75%]"
                 src={step.image}
-                alt={`step ${index}`}
+                alt={`Step ${index + 1}: ${step.title}`}
+                loading="lazy"
+                decoding="async"
               />
             </motion.div>
           </motion.div>
