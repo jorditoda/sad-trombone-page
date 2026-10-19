@@ -1,8 +1,15 @@
-name: Deploy pnpm to GitHub pages
+name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [ master]
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+# Avoid concurrent deployments competing for the same environment.
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -10,35 +17,69 @@ permissions:
   id-token: write
 
 jobs:
-    build:
-      environment:
-        name: github-pages
-      runs-on: ubuntu-latest
+  # Verification: runs on pushes to master and on every PR.
+  # If it fails, nothing gets deployed.
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
 
-      strategy:
-        matrix:
-          node-version: [latest]
-      steps:
-        - uses: actions/checkout@v6
-        - uses: pnpm/action-setup@v4
-          with:
-            version: 7
-        - name: Use Node.js ${{ matrix.node-version }}
-          uses: actions/setup-node@v6
-          with:
-            node-version: ${{ matrix.node-version }}
-            cache: pnpm
-        - name: Install dependencies
-          run: pnpm install
-        - name: Build
-          run: pnpm run build
-        - name: Setup Pages
-          uses: actions/configure-pages@v5
-        - name: Upload artifact
-          uses: actions/upload-pages-artifact@v4
-          with:
-            # Upload dist repository
-            path: ./dist
-        - name: Deploy to GitHub Pages
-          id: deployment
-          uses: actions/deploy-pages@v4
+      # pnpm 9: the repo lockfile is lockfileVersion 9.0. With pnpm 7 the
+      # lockfile is silently ignored and floating versions get resolved.
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        run: pnpm run check
+
+  # Deployment: only when verify passes on a push to master.
+  deploy:
+    name: Deploy
+    needs: verify
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          # Upload dist repository
+          path: ./dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
