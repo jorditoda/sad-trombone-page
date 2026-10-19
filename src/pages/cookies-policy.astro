@@ -1,12 +1,18 @@
 ---
 import CookiesPolicyPage from "@modules/cookiesPolicy";
 import Layout from "Layout.astro";
-import defaultTemplateConfig from "utils/config";
+import config from "utils/config";
 ---
 
 <Layout
-  {...defaultTemplateConfig}
-  seo={defaultTemplateConfig.cookiesPolicy?.seo}
+  backgroundGrid={config.backgroundGrid}
+  breadcrumb={{ name: "Cookies Policy" }}
+  forceTheme={config.forceTheme}
+  logo={config.logo}
+  name={config.name}
+  ogImage={config.ogImage}
+  seo={config.cookiesPolicy.seo}
+  theme={config.theme}
 >
-  <CookiesPolicyPage client:load config={defaultTemplateConfig} />
+  <CookiesPolicyPage client:load config={config} />
 </Layout>

@@ -1,9 +1,20 @@
 ---
-import AppRedirectionPage from "@modules/app"
+import AppRedirectionPage from "@modules/app";
 import Layout from "Layout.astro";
-import defaultTemplateConfig from "utils/config";
+import config from "utils/config";
 ---
 
-<Layout {...defaultTemplateConfig}>
-  <AppRedirectionPage client:load config={defaultTemplateConfig} />
+<!-- Store redirect page: useful for the in-app browser and store badges,
+     but without SEO value, so it is marked as noindex. -->
+<Layout
+  backgroundGrid={config.backgroundGrid}
+  forceTheme={config.forceTheme}
+  logo={config.logo}
+  name={config.name}
+  noindex
+  ogImage={config.ogImage}
+  seo={config.seo}
+  theme={config.theme}
+>
+  <AppRedirectionPage client:load config={config} />
 </Layout>

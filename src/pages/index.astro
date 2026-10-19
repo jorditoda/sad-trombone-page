@@ -1,9 +1,17 @@
 ---
-import HomePage from "@modules/home"
-import Layout from "Layout.astro"
-import defaultTemplateConfig from "utils/config"
+import HomePage from "@modules/home";
+import Layout from "Layout.astro";
+import config from "utils/config";
 ---
 
-<Layout {...defaultTemplateConfig}>
-  <HomePage client:load config={defaultTemplateConfig} />
+<Layout
+  backgroundGrid={config.backgroundGrid}
+  forceTheme={config.forceTheme}
+  logo={config.logo}
+  name={config.name}
+  ogImage={config.ogImage}
+  seo={config.home.seo}
+  theme={config.theme}
+>
+  <HomePage client:load config={config} />
 </Layout>

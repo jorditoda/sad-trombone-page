@@ -1,12 +1,18 @@
 ---
 import PrivacyPolicyPage from "@modules/privacyPolicy";
 import Layout from "Layout.astro";
-import defaultTemplateConfig from "utils/config";
+import config from "utils/config";
 ---
 
 <Layout
-  {...defaultTemplateConfig}
-  seo={defaultTemplateConfig.privacyPolicy?.seo}
+  backgroundGrid={config.backgroundGrid}
+  breadcrumb={{ name: "Privacy Policy" }}
+  forceTheme={config.forceTheme}
+  logo={config.logo}
+  name={config.name}
+  ogImage={config.ogImage}
+  seo={config.privacyPolicy.seo}
+  theme={config.theme}
 >
-  <PrivacyPolicyPage client:load config={defaultTemplateConfig} />
+  <PrivacyPolicyPage client:load config={config} />
 </Layout>

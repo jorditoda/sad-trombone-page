@@ -1,12 +1,18 @@
 ---
 import TermsAndConditionsPage from "@modules/termsAndConditions";
 import Layout from "Layout.astro";
-import defaultTemplateConfig from "utils/config";
+import config from "utils/config";
 ---
 
 <Layout
-  {...defaultTemplateConfig}
-  seo={defaultTemplateConfig.termsAndConditions?.seo}
+  backgroundGrid={config.backgroundGrid}
+  breadcrumb={{ name: "Terms and Conditions" }}
+  forceTheme={config.forceTheme}
+  logo={config.logo}
+  name={config.name}
+  ogImage={config.ogImage}
+  seo={config.termsAndConditions.seo}
+  theme={config.theme}
 >
-  <TermsAndConditionsPage client:load config={defaultTemplateConfig} />
+  <TermsAndConditionsPage client:load config={config} />
 </Layout>
