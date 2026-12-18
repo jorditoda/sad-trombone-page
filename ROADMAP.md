@@ -7,7 +7,8 @@ prior context.
 **Status convention:** `[ ]` pending · `[~]` in progress · `[x]` done
 
 **Progress:** Phase 0 ✅ (5/5) · Phase 1 ✅ (5/5) · Phase 2 ✅ (3/3) ·
-Phase 3 ✅ (3/3) · Phase 4 ✅ (4/4) · Phase 5 ✅ (3/3) · Phase 6 ✅ (5/5)
+Phase 3 ✅ (3/3) · Phase 4 ✅ (4/4) · Phase 5 ✅ (3/3) · Phase 6 ✅ (5/5) ·
+Phase 7 ✅ (4/4) · Phase 8 ✅ (5/5)
 
 **Global Definition of Done (applies to every epic):**
 
@@ -364,9 +365,76 @@ Hero is the page `<h1>`; `HowItWorks` sections are `<h2>`.
 
 ---
 
+# PHASE 7 — Store listing alignment ✅ COMPLETED (2026-12)
+
+Goal: the landing page drives installs, so it mirrors the new Google Play /
+App Store listing and links to both stores.
+
+## E7.1 · Both stores — ✅ [x]
+
+`appStoreLink` set (`https://apps.apple.com/app/id6742681740`); badges show in
+the hero, banner and mobile menu; `/app` redirects iOS to the App Store.
+JSON-LD `operatingSystem` is now `Android, iOS`.
+
+## E7.2 · Listing copy in 4 languages — ✅ [x]
+
+Home page in `en`, `es`, `ca`, `pt-BR` (`/`, `/es/`, `/ca/`, `/pt-br/`), copy
+taken from each store listing. `src/utils/i18n.ts` + `src/pages/[lang]/`.
+`<html lang>`, `og:locale` and `hreflang` alternates (+ `x-default`) per page.
+Language switcher in the navbar.
+
+## E7.3 · Real screenshots — ✅ [x]
+
+Hero and banner use raw app screens cropped from the store screenshots
+(`public/screens/`). "How it works" shows the localized store screenshots
+(`public/captures/<lang>/`, 540×960 WebP). Closes K1.
+
+## E7.4 · Hero phone visible — ✅ [x]
+
+The hero phone column had `z-[-1]` on a flex item, which put it behind the
+body background: the phone never showed. Now `relative z-0`.
+
+---
+
+# PHASE 8 — Conversion & legal review ✅ COMPLETED (2026-12)
+
+## E8.1 · Install paths — ✅ [x]
+
+- iOS Smart App Banner (`apple-itunes-app` meta).
+- Google Play links carry `utm_source=website&utm_campaign=<lang>` in the
+  Play `referrer`, so web installs show up in Play Console acquisition reports.
+- Desktop navbar CTA scrolls to the store banner (`/app` sent desktop
+  visitors back to `/`).
+
+## E8.2 · Language detection — ✅ [x]
+
+First visit to `/` opens `/es/`, `/ca/` or `/pt-br/` from the browser
+language; a language picked in the menu is remembered (`localStorage.lang`)
+and always wins. Crawlers keep the English page and the hreflang links.
+
+## E8.3 · Honest hero — ✅ [x]
+
+Stock-photo avatars removed (they implied real users); the line under the
+badges states facts ("No sign-up · Works offline").
+
+## E8.4 · Social card — ✅ [x]
+
+`og.png` says "Free for Android & iPhone" instead of Google Play only.
+
+## E8.5 · Legal pages rewritten — ✅ [x]
+
+Privacy policy matches what the app really uses (AdMob + Google Analytics
+for Firebase on Android and iOS, UMP consent, no ATT/IDFA), adds GDPR legal
+basis, rights, transfers and the AEPD. Removed services the app does not use
+(Crashlytics, OneSignal, RevenueCat) and false claims (accounts, marketing
+emails, location sharing). Cookies policy now covers the website (no
+cookies) and the app's identifiers. Terms cleaned up, Apple EULA added.
+
+---
+
 # Known issues (open)
 
-## K1 · Duplicate screenshots — ⬜ [ ]
+## K1 · Duplicate screenshots — ✅ [x] (fixed in E7.3)
 
 `public/screenshots/1.png` … `4.png` are **byte-identical** (same MD5). The hero
 shows the same image four times.

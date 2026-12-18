@@ -1,7 +1,9 @@
 ---
 import AppRedirectionPage from "@modules/app";
 import Layout from "Layout.astro";
-import config from "utils/config";
+import { getConfig } from "utils/i18n";
+
+const config = getConfig("en");
 ---
 
 <!-- Store redirect page: useful for the in-app browser and store badges,

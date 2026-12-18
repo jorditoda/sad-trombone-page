@@ -1,7 +1,8 @@
 ---
 import "@styles/styles.scss";
 import type { TemplateConfig } from "utils/configType";
-import defaultConfig from "utils/config";
+import type { Locale } from "utils/configType";
+import { getConfig, getLocale, locales } from "utils/i18n";
 import { buildJsonLd } from "utils/seo";
 
 type Seo = TemplateConfig["seo"];
@@ -16,6 +17,12 @@ interface Props
   noindex?: boolean;
   /** Legal policy of the page, used for the BreadcrumbList JSON-LD. */
   breadcrumb?: { name: string };
+  /** Page language. Legal pages are English-only. */
+  lang?: Locale;
+  /** Adds hreflang links to every localized home page. */
+  alternates?: boolean;
+  /** English home only: send first-time visitors to their language. */
+  autoLocale?: boolean;
 }
 
 const {
@@ -27,20 +34,30 @@ const {
   name,
   noindex = false,
   breadcrumb,
+  lang = "en",
+  alternates = false,
+  autoLocale = false,
 } = Astro.props;
+
+const localePaths = Object.fromEntries(
+  locales.map((l) => [l.lang.slice(0, 2), l.path]),
+);
+
+const locale = getLocale(lang);
+const site = Astro.site ?? Astro.url;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 const socialImage = new URL(ogImage, Astro.site ?? Astro.url);
 
 const jsonLd = buildJsonLd({
-  config: defaultConfig,
+  config: getConfig(lang),
   url: canonical.href,
   breadcrumb: breadcrumb ? [breadcrumb] : undefined,
 });
 ---
 
 <!doctype html>
-<html lang="en" data-theme={theme}>
+<html lang={lang} data-theme={theme}>
   <head>
     <!-- Global Metadata -->
     <meta charset="utf-8" />
@@ -64,11 +81,30 @@ const jsonLd = buildJsonLd({
     <meta name="description" content={seo.description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
+    {
+      alternates &&
+        locales.map((l) => (
+          <link
+            rel="alternate"
+            hreflang={l.lang}
+            href={new URL(l.path, site).href}
+          />
+        ))
+    }
+    {
+      alternates && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={new URL("/", site).href}
+        />
+      )
+    }
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={name} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={locale.ogLocale} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={seo.title} />
     <meta property="og:description" content={seo.description} />
@@ -77,7 +113,7 @@ const jsonLd = buildJsonLd({
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Sad Trombone — the classic fail sound, free on Google Play"
+      content="Sad Trombone — the classic fail sound, free for Android and iPhone"
     />
 
     <!-- Twitter -->
@@ -86,6 +122,9 @@ const jsonLd = buildJsonLd({
     <meta name="twitter:title" content={seo.title} />
     <meta name="twitter:description" content={seo.description} />
     <meta name="twitter:image" content={socialImage} />
+
+    <!-- iOS Safari "Open in App Store" banner -->
+    <meta name="apple-itunes-app" content="app-id=6742681740" />
 
     <!-- Structured data -->
     <script
@@ -106,9 +145,36 @@ const jsonLd = buildJsonLd({
         // localStorage can be blocked (private mode, iframes): keep default.
       }
     </script>
+    <script is:inline define:vars={{ autoLocale, localePaths }}>
+      // English home only: on a first visit, open the page in the browser
+      // language (es, ca, pt). A language picked in the menu always wins.
+      try {
+        if (autoLocale) {
+          const picked = localStorage.getItem("lang");
+          const browser = (navigator.languages || [navigator.language])
+            .map((l) => (l || "").slice(0, 2).toLowerCase())
+            .find((l) => l in localePaths);
+          const target = picked || (browser && localePaths[browser]);
+          if (target && target !== "/") location.replace(target);
+        }
+      } catch (e) {
+        // localStorage blocked: stay on the English page.
+      }
+    </script>
   </head>
   <body class="relative bg-base-100 text-base-content">
     {backgroundGrid && <div class="backgroundGrid" aria-hidden="true" />}
     <slot />
+    <script is:inline>
+      // Remember the language picked in the menu (see autoLocale above).
+      document.addEventListener("click", (event) => {
+        const link =
+          event.target.closest && event.target.closest("[data-lang-link]");
+        if (!link) return;
+        try {
+          localStorage.setItem("lang", link.getAttribute("data-lang-link"));
+        } catch (e) {}
+      });
+    </script>
   </body>
 </html>

@@ -5,7 +5,30 @@
  * here. Template sections that were disabled (features, pricing, testimonials,
  * FAQ, partners) and their config were removed on purpose.
  */
+/** Languages of the home page. Legal pages are English-only. */
+export type Locale = "en" | "es" | "ca" | "pt-BR";
+
+/** Small interface strings that are not part of a section. */
+export type UiStrings = {
+  googlePlayAlt: string;
+  appStoreAlt: string;
+  phoneAlt: string;
+  screenshotAlt: string;
+  stepAlt: string;
+  termsAndConditions: string;
+  privacyPolicy: string;
+  cookiesPolicy: string;
+  contact: string;
+  rights: string;
+  languages: string;
+};
+
 export type TemplateConfig = {
+  /** Language of the page being rendered. */
+  lang: Locale;
+  /** Home page path of `lang` ("/", "/es/", ...). */
+  homePath: string;
+  ui: UiStrings;
   /** Brand name, shown next to the logo and in the JSON-LD. */
   name: string;
   seo: {

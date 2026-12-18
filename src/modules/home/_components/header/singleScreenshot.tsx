@@ -6,9 +6,16 @@ interface Props {
   totalCount: number;
   scrollYProgress: MotionValue<number>;
   src: string;
+  alt: string;
 }
 
-function SingleScreenshot({ scrollYProgress, index, totalCount, src }: Props) {
+function SingleScreenshot({
+  scrollYProgress,
+  index,
+  totalCount,
+  src,
+  alt,
+}: Props) {
   const x = useTransform(scrollYProgress, (y) => {
     if (index > 0 && index % 2 === 0) {
       const i = totalCount - index;
@@ -34,9 +41,9 @@ function SingleScreenshot({ scrollYProgress, index, totalCount, src }: Props) {
   return (
     <motion.img
       src={src}
-      alt={`Sad Trombone app screenshot ${index + 1} of ${totalCount}`}
+      alt={`${alt} ${index + 1}/${totalCount}`}
+      className="absolute overflow-hidden w-full h-full object-cover object-top"
       style={{ translateX: x, translateY: y, scale: 1 }}
-      className="absolute overflow-hidden w-full h-full"
     />
   );
 }

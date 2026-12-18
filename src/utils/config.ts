@@ -5,11 +5,13 @@ import type { TemplateConfig } from "./configType";
  * Comments stay in English like the rest of the codebase.
  */
 const templateConfig: TemplateConfig = {
+  lang: "en",
+  homePath: "/",
   name: "Sad Trombone",
   seo: {
-    title: "Sad Trombone — The Classic Fail Sound",
+    title: "Sad Trombone: Fail Sound — Free App for Android & iPhone",
     description:
-      'The saddest fail sound, one tap away. Download Sad Trombone for free on Google Play and play the legendary trombone "wah wah wah" wherever you go.',
+      "Wah wah wah! One tap for every fail, bad joke or awkward silence. The classic sad trombone sound, free on Google Play and the App Store.",
   },
   logo: "/logo.png",
   ogImage: "/og.png",
@@ -19,6 +21,21 @@ const templateConfig: TemplateConfig = {
   showThemeSwitch: true,
   googlePlayLink:
     "https://play.google.com/store/apps/details?id=com.stormfkrs.sadtrombone",
+  appStoreLink: "https://apps.apple.com/app/id6742681740",
+  // English strings. Translations live in `i18n.ts`.
+  ui: {
+    googlePlayAlt: "Get Sad Trombone on Google Play",
+    appStoreAlt: "Download Sad Trombone on the App Store",
+    phoneAlt: "Sad Trombone running on a phone",
+    screenshotAlt: "Sad Trombone app screenshot",
+    stepAlt: "Step",
+    termsAndConditions: "Terms & conditions",
+    privacyPolicy: "Privacy policy",
+    cookiesPolicy: "Cookies policy",
+    contact: "Contact",
+    rights: "All rights reserved",
+    languages: "Language",
+  },
   footer: {
     legalLinks: {
       termsAndConditions: true,
@@ -32,58 +49,55 @@ const templateConfig: TemplateConfig = {
   topNavbar: {
     cta: "Get the app",
     disableWidthAnimation: false,
-    // In-page links for the navbar (empty by default on this single section page).
+    // Language links, filled in by `i18n.ts`.
     links: [],
   },
   appBanner: {
     id: "app-banner",
-    title: "Download Sad Trombone Today!",
-    subtitle: "Free to play, made for laughs with your friends.",
-    screenshots: [
-      "/screenshots/1.png",
-      "/screenshots/2.png",
-      "/screenshots/3.png",
-    ],
+    title: "Get Sad Trombone free",
+    subtitle: "Works offline and starts instantly. For Android and iPhone.",
+    // Raw app screens cropped from the store screenshots (the app UI is
+    // English-only, so every language uses the same ones).
+    screenshots: ["/screens/tap.webp", "/screens/share.webp"],
   },
   home: {
     seo: {
-      title: "Sad Trombone — Download the Free Fail Sound App",
+      title: "Sad Trombone: Fail Sound — Free App for Android & iPhone",
       description:
-        "Tap anywhere and hear the saddest trombone ever. The classic fail sound, free on Google Play.",
+        "Wah wah wah! One tap for every fail, bad joke or awkward silence. The classic sad trombone sound, free on Google Play and the App Store.",
     },
     header: {
-      headline: "Lots of laughs with Sad Trombone",
+      headline: "One tap. Wah wah wah.",
       subtitle:
-        "The classic fail sound, one tap away. Have fun with it all day long.",
-      screenshots: [
-        "/screenshots/3.png",
-        "/screenshots/2.png",
-        "/screenshots/1.png",
-      ],
-      usersDescription: "Join the fun — free on Google Play",
-      // Words 0 and 1 of the headline get the animated highlight.
-      headlineMark: [0, 2],
+        "For every fail, bad joke or awkward silence. The classic fail sound, free for Android and iPhone.",
+      // "tap" shows first; "share" slides in while scrolling.
+      screenshots: ["/screens/tap.webp", "/screens/share.webp"],
+      usersDescription: "No sign-up · Works offline",
+      // Words 2 to 4 of the headline ("Wah wah wah.") get the highlight.
+      headlineMark: [2, 5],
     },
     howItWorks: {
       id: "how-it-works",
       title: "How it works",
-      subtitle: "Three simple steps to unleash the world's saddest trombone.",
+      subtitle: "10 funny sounds, 10 cats. No menus, no sign-up, no waiting.",
+      // Localized store screenshots (same images as the store listings).
       steps: [
         {
-          title: "Install the App",
+          title: "Tap the cat",
           subtitle:
-            "Download Sad Trombone for free from Google Play and open it.",
-          image: "/stock/03.webp",
+            "Tap the cat and the trombone plays. 10 cats, 10 funny sounds: swipe to see them all.",
+          image: "/captures/en/1-boto.webp",
         },
         {
-          title: "Tap anywhere",
-          subtitle: "Tap anywhere on the screen to trigger the sound.",
-          image: "/screenshots/1.png",
+          title: "For every fail",
+          subtitle:
+            "A joke that falls flat, a lost game, a burnt dinner or an awkward silence in a video call.",
+          image: "/captures/en/2-situacio.webp",
         },
         {
-          title: "Sad trombone sound",
-          subtitle: "Hear the famous failure sound, performed by a trombone.",
-          image: "/screenshots/4.png",
+          title: "Send it to friends",
+          subtitle: "Share the app with your friends in one tap.",
+          image: "/captures/en/3-compartir.webp",
         },
       ],
     },
@@ -96,77 +110,87 @@ const templateConfig: TemplateConfig = {
     },
     content: `# Privacy Policy
 
-This privacy policy applies to the Sad Trombone app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as an Ad Supported service. This service is intended for use "AS IS".
+**Effective date:** 19 December 2026
 
-**Information Collection and Use**
+Sad Trombone (the "App") is a free, ad-supported app for Android and iOS made by Jordi Toda, who publishes apps as Yapplic ("we", "us"). This policy explains what data the App and this website handle and why.
 
-The Application collects information when you download and use it. This information may include information such as
+Contact: [info@yapplic.com](mailto:info@yapplic.com)
 
-*   Your device's Internet Protocol address (e.g. IP address)
-*   The pages of the Application that you visit, the time and date of your visit, the time spent on those pages
-*   The time spent on the Application
-*   The operating system you use on your mobile device
-*   Analytics and Improvements: Aggregated and anonymized location data helps the Service Provider to analyze user behavior, identify trends, and improve the overall performance and functionality of the Application.
-*   Third-Party Services: Periodically, the Service Provider may transmit anonymized location data to external services. These services assist them in enhancing the Application and optimizing their offerings.
+## In short
 
-The Service Provider may use the information you provided to contact you from time to time to provide you with important information, required notices and marketing promotions.
+- The App has no accounts and no sign-up. We never ask for your name, email, contacts, photos, files, microphone or precise location.
+- The App shows ads with **Google AdMob** and measures how it is used with **Google Analytics for Firebase**.
+- In the European Economic Area, the UK and Switzerland, you decide whether these services may use your data before any ad is shown, and you can change your choice at any time with the **Privacy options** button in the App.
+- We do not sell your data, and we do not keep it on servers of our own.
 
-For a better experience, while using the Application, the Service Provider may require you to provide us with certain personally identifiable information. The information that the Service Provider request will be retained by them and used as described in this privacy policy.
+## Data the App collects
 
-**Third Party Access**
+### Ads (Google AdMob)
 
-Only aggregated, anonymized data is periodically transmitted to external services to aid the Service Provider in improving the Application and their service. The Service Provider may share your information with third parties in the ways that are described in this privacy statement.
+To show ads and to count impressions and clicks, the Google Mobile Ads SDK collects:
 
-Please note that the Application utilizes third-party services that have their own Privacy Policy about handling data. Below are the links to the Privacy Policy of the third-party service providers used by the Application:
+- device and app information: device model, operating system and version, language, app version;
+- your IP address, and an approximate location (country or city) derived from it;
+- identifiers: on Android, the Android Advertising ID; on iOS, an app-specific identifier. The App does not ask for App Tracking Transparency permission, so it never reads your iOS Advertising Identifier (IDFA);
+- ad interaction data, such as which ads were shown or tapped.
 
-*   [Google Play Services](https://www.google.com/policies/privacy/)
-*   [AdMob](https://support.google.com/admob/answer/6128543?hl=en)
-*   [Google Analytics for Firebase](https://firebase.google.com/support/privacy)
-*   [Firebase Crashlytics](https://firebase.google.com/support/privacy/)
-*   [One Signal](https://onesignal.com/privacy_policy)
-*   [RevenueCat](https://www.revenuecat.com/privacy)
+### Usage statistics (Google Analytics for Firebase)
 
-The Service Provider may disclose User Provided and Automatically Collected Information:
+To learn which sounds people use and to improve the App, Google Analytics for Firebase collects:
 
-*   as required by law, such as to comply with a subpoena, or similar legal process;
-*   when they believe in good faith that disclosure is necessary to protect their rights, protect your safety or the safety of others, investigate fraud, or respond to a government request;
-*   with their trusted services providers who work on their behalf, do not have an independent use of the information we disclose to them, and have agreed to adhere to the rules set forth in this privacy statement.
+- an app instance identifier;
+- usage events: app opened, sound played, cat selected, share opened and review request shown, plus session length;
+- device information and an approximate location (country or city) derived from your IP address.
 
-**Opt-Out Rights**
+### Data that stays on your device
 
-You can stop all collection of information by the Application easily by uninstalling it. You may use the standard uninstall processes as may be available as part of your mobile device or via the mobile application marketplace or network.
+The App saves a sound counter and whether it has already asked you for a review. This never leaves your device and is deleted when you uninstall the App.
 
-**Data Retention Policy**
+### Sharing
 
-The Service Provider will retain User Provided data for as long as you use the Application and for a reasonable time thereafter. If you'd like them to delete User Provided Data that you have provided via the Application, please contact them at info@yapplic.com and they will respond in a reasonable time.
+When you tap share, your device's own share menu opens. We do not see what you share or who you share it with.
 
-**Children**
+## Why we use your data (legal basis)
 
-The Service Provider does not use the Application to knowingly solicit data from or market to children under the age of 13.
+- **Ads** pay for the free App. Where the law requires it (European Economic Area, UK and Switzerland), we only use your data for ads and statistics with your **consent**, collected through Google's consent form when you first open the App. Elsewhere, we rely on our **legitimate interest** in funding and improving the App.
+- **Usage statistics** help us fix problems and decide what to improve, on the same basis.
 
-The Application does not address anyone under the age of 13. The Service Provider does not knowingly collect personally identifiable information from children under 13 years of age. In the case the Service Provider discover that a child under 13 has provided personal information, the Service Provider will immediately delete this from their servers. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact the Service Provider (info@yapplic.com) so that they will be able to take the necessary actions.
+## Your choices
 
-**Security**
+- **Privacy options:** where consent applies, the App shows a Privacy options button that lets you change or withdraw your choice at any time.
+- **Android:** Settings › Google › Ads lets you reset or delete your Advertising ID.
+- **iOS:** Settings › Privacy & Security › Tracking and Apple Advertising.
+- **Uninstalling** the App stops all data collection.
 
-The Service Provider is concerned about safeguarding the confidentiality of your information. The Service Provider provides physical, electronic, and procedural safeguards to protect information the Service Provider processes and maintains.
+## Who receives the data
 
-**Changes**
+Google LLC and its affiliates (AdMob and Firebase) process this data for us and, for ads, also under their own policies. Data may be processed outside your country, including in the United States, under Google's safeguards (the EU-U.S. Data Privacy Framework and Standard Contractual Clauses). More information:
 
-This Privacy Policy may be updated from time to time for any reason. The Service Provider will notify you of any changes to the Privacy Policy by updating this page with the new Privacy Policy. You are advised to consult this Privacy Policy regularly for any changes, as continued use is deemed approval of all changes.
+- [Google Privacy Policy](https://policies.google.com/privacy)
+- [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites)
+- [Privacy and security in Firebase](https://firebase.google.com/support/privacy)
 
-This privacy policy is effective as of 2025-03-10
+## How long it is kept
 
-**Your Consent**
+We do not store your data ourselves. Google Analytics keeps usage data for the retention period set in our Analytics account (at most 14 months). AdMob data is kept as described in Google's policies.
 
-By using the Application, you are consenting to the processing of your information as set forth in this Privacy Policy now and as amended by us.
+## Your rights
 
-**Contact Us**
+If you are in the European Economic Area or the UK, you have the right to access, correct, delete, restrict or object to the use of your data, to data portability, and to withdraw your consent at any time. Write to [info@yapplic.com](mailto:info@yapplic.com). Because the App has no accounts, we may need the help of your device's settings or of the Privacy options button to find or remove data linked to it.
 
-If you have any questions regarding privacy while using the Application, or have questions about the practices, please contact the Service Provider via email at info@yapplic.com.
+You can also complain to your data protection authority. In Spain, that is the [Agencia Española de Protección de Datos](https://www.aepd.es).
 
-* * *
+## Children
 
-This privacy policy page was generated by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
+The App is not directed to children under 13, and we do not knowingly collect personal data from them. If you believe a child has provided personal data, contact us and we will help remove it.
+
+## This website
+
+This website (sadtrombone.yapplic.com) has no analytics, ads or tracking cookies. It only saves your light/dark theme and language choice in your browser. It is hosted on GitHub Pages, which may log IP addresses for security ([GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)).
+
+## Changes
+
+If this policy changes, we will publish the new version on this page and update the effective date above.
 `,
   },
   cookiesPolicy: {
@@ -176,68 +200,26 @@ This privacy policy page was generated by [App Privacy Policy Generator](https:/
     },
     content: `# Cookies Policy
 
-**Effective Date:** 17/12/2024
+**Effective date:** 19 December 2026
 
-## Introduction
+## This website
 
-This Cookies Policy explains how Yapplic ("we," "our," or "us") uses cookies and similar technologies to recognize you when you visit our app, Sad Trombone (the "App"). It explains what these technologies are and why we use them, as well as your rights to control their use.
+This website does not use cookies. It saves two small values in your browser's local storage, only to remember your choices:
 
-## What Are Cookies?
+- your light or dark theme;
+- the language you picked in the menu.
 
-Cookies are small data files that are placed on your device when you visit a website or use an app. Cookies are widely used by online service providers to facilitate and help to make the interaction between users and websites/apps faster and easier, as well as to provide reporting information.
+They are never sent to us or to anyone else. You can delete them by clearing your browser's site data.
 
-### Types of Cookies We Use
+## The Sad Trombone app
 
-We use the following types of cookies in our App:
+The App does not use browser cookies, but Google AdMob and Google Analytics for Firebase use device identifiers that work in a similar way, to show and measure ads and to count how the App is used. In the European Economic Area, the UK and Switzerland, they are only used with your consent, which you can change at any time with the **Privacy options** button in the App.
 
-1. **Strictly Necessary Cookies:**  
-   These cookies are essential for you to use some of the features of our App. Without these cookies, some services cannot be provided.
+The [Privacy Policy](/privacy-policy) explains what these services collect and how to control it.
 
-2. **Performance and Analytics Cookies:**  
-   These cookies collect information about how users interact with our App, including which pages are visited most often. We use this information to improve how our App works.
+## Contact
 
-3. **Functionality Cookies:**  
-   These cookies allow our App to remember choices you make when you use the App, such as remembering your login details or language preference.
-
-4. **Targeting and Advertising Cookies:**  
-   These cookies are used to deliver advertisements that are relevant to you. They also limit the number of times you see an ad and help measure the effectiveness of advertising campaigns.
-
-### Cookies From Third Parties
-
-In addition to our own cookies, we may also use various third-party cookies to report usage statistics of the App and to deliver advertisements on and through the App.
-
-## How We Use Cookies
-
-We use cookies to:
-
-- **Remember your login details and preferences.**
-- **Analyze usage patterns and improve the functionality of our App.**
-- **Deliver relevant content and advertisements.**
-- **Understand your preferences based on previous or current App activity.**
-
-## Your Choices Regarding Cookies
-
-You have the right to decide whether to accept or reject cookies. You can exercise your cookie preferences by adjusting the settings in your browser. Most browsers allow you to:
-
-- **View what cookies are stored on your device and delete them individually.**
-- **Block third-party cookies.**
-- **Block cookies from particular websites.**
-- **Block all cookies from being set.**
-- **Delete all cookies when you close your browser.**
-
-Please note that if you block or delete cookies, some features of the App may not function properly.
-
-## Changes to This Cookies Policy
-
-We may update this Cookies Policy from time to time. We will notify you of any changes by posting the new Cookies Policy on this page and updating the "Effective Date" above. Your continued use of the App after such changes signifies your acceptance of the revised Cookies Policy.
-
-## Contact Us
-
-If you have any questions or concerns about our use of cookies, please contact us at:
-
-Yapplic
-Jordi Toda
-info@yapplic.com
+Jordi Toda (Yapplic) · [info@yapplic.com](mailto:info@yapplic.com)
 `,
   },
   termsAndConditions: {
@@ -248,46 +230,50 @@ info@yapplic.com
     },
     content: `# Terms & Conditions
 
-These terms and conditions apply to the Sad Trombone app (hereby referred to as "Application") for mobile devices that was created by Jordi (hereby referred to as "Service Provider") as an Ad Supported service.
+**Effective date:** 19 December 2026
 
-Upon downloading or utilizing the Application, you are automatically agreeing to the following terms. It is strongly advised that you thoroughly read and understand these terms prior to using the Application. Unauthorized copying, modification of the Application, any part of the Application, or our trademarks is strictly prohibited. Any attempts to extract the source code of the Application, translate the Application into other languages, or create derivative versions are not permitted. All trademarks, copyrights, database rights, and other intellectual property rights related to the Application remain the property of the Service Provider.
+These terms apply to the Sad Trombone app (the "App") for Android and iOS, made by Jordi Toda, who publishes apps as Yapplic ("we", "us"). By downloading or using the App you agree to them.
 
-The Service Provider is dedicated to ensuring that the Application is as beneficial and efficient as possible. As such, they reserve the right to modify the Application or charge for their services at any time and for any reason. The Service Provider assures you that any charges for the Application or its services will be clearly communicated to you.
+## Using the App
 
-The Application stores and processes personal data that you have provided to the Service Provider in order to provide the Service. It is your responsibility to maintain the security of your phone and access to the Application. The Service Provider strongly advise against jailbreaking or rooting your phone, which involves removing software restrictions and limitations imposed by the official operating system of your device. Such actions could expose your phone to malware, viruses, malicious programs, compromise your phone's security features, and may result in the Application not functioning correctly or at all.
+- The App is free and supported by ads. We may change the App, add or remove features or sounds, or stop offering it at any time. If we ever charge for something, we will say so clearly before you pay.
+- You may use the App for personal, non-commercial fun. You may not copy, modify, resell or redistribute the App, its sounds or its images, or try to extract its source code.
+- All rights in the App, its name and its content belong to us or to their licensors.
+- If you downloaded the App from Apple's App Store, Apple's [Standard End User License Agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) also applies.
 
-Please note that the Application utilizes third-party services that have their own Terms and Conditions. Below are the links to the Terms and Conditions of the third-party service providers used by the Application:
+## Ads and third-party services
 
-*   [Google Play Services](https://policies.google.com/terms)
-*   [AdMob](https://developers.google.com/admob/terms)
-*   [Google Analytics for Firebase](https://www.google.com/analytics/terms/)
-*   [Firebase Crashlytics](https://firebase.google.com/terms/crashlytics)
-*   [One Signal](https://onesignal.com/tos)
-*   [RevenueCat](https://www.revenuecat.com/terms)
+The App uses Google AdMob to show ads and Google Analytics for Firebase to measure use. They have their own terms:
 
-Please be aware that the Service Provider does not assume responsibility for certain aspects. Some functions of the Application require an active internet connection, which can be Wi-Fi or provided by your mobile network provider. The Service Provider cannot be held responsible if the Application does not function at full capacity due to lack of access to Wi-Fi or if you have exhausted your data allowance.
+- [Google Terms of Service](https://policies.google.com/terms)
+- [Google AdMob terms](https://support.google.com/admob/answer/48182)
+- [Google Analytics for Firebase terms](https://firebase.google.com/terms/analytics)
 
-If you are using the application outside of a Wi-Fi area, please be aware that your mobile network provider's agreement terms still apply. Consequently, you may incur charges from your mobile provider for data usage during the connection to the application, or other third-party charges. By using the application, you accept responsibility for any such charges, including roaming data charges if you use the application outside of your home territory (i.e., region or country) without disabling data roaming. If you are not the bill payer for the device on which you are using the application, they assume that you have obtained permission from the bill payer.
+How these services handle your data is explained in the [Privacy Policy](/privacy-policy).
 
-Similarly, the Service Provider cannot always assume responsibility for your usage of the application. For instance, it is your responsibility to ensure that your device remains charged. If your device runs out of battery and you are unable to access the Service, the Service Provider cannot be held responsible.
+## Your device and data costs
 
-In terms of the Service Provider's responsibility for your use of the application, it is important to note that while they strive to ensure that it is updated and accurate at all times, they do rely on third parties to provide information to them so that they can make it available to you. The Service Provider accepts no liability for any loss, direct or indirect, that you experience as a result of relying entirely on this functionality of the application.
+Ads need an internet connection, which may use mobile data. Any charges from your mobile operator, including roaming, are your responsibility. Keeping your device charged, updated and secure is also up to you; we cannot guarantee that the App works on modified (rooted or jailbroken) devices.
 
-The Service Provider may wish to update the application at some point. The application is currently available as per the requirements for the operating system (and for any additional systems they decide to extend the availability of the application to) may change, and you will need to download the updates if you want to continue using the application. The Service Provider does not guarantee that it will always update the application so that it is relevant to you and/or compatible with the particular operating system version installed on your device. However, you agree to always accept updates to the application when offered to you. The Service Provider may also wish to cease providing the application and may terminate its use at any time without providing termination notice to you. Unless they inform you otherwise, upon any termination, (a) the rights and licenses granted to you in these terms will end; (b) you must cease using the application, and (if necessary) delete it from your device.
+## Updates
 
-**Changes to These Terms and Conditions**
+We may release updates to fix problems or improve the App. Some versions of Android or iOS may stop being supported.
 
-The Service Provider may periodically update their Terms and Conditions. Therefore, you are advised to review this page regularly for any changes. The Service Provider will notify you of any changes by posting the new Terms and Conditions on this page.
+## Liability
 
-These terms and conditions are effective as of 2025-03-10
+The App is provided "as is". We do our best to keep it working, but we do not guarantee that it will always be available or free of errors. To the extent the law allows, we are not liable for indirect losses from using the App. Nothing in these terms limits your rights as a consumer under the law of your country.
 
-**Contact Us**
+## Law
 
-If you have any questions or suggestions about the Terms and Conditions, please do not hesitate to contact the Service Provider at info@yapplic.com.
+These terms are governed by Spanish law, without prejudice to the mandatory consumer protection rules of your country of residence.
 
-* * *
+## Changes
 
-This Terms and Conditions page was generated by [App Privacy Policy Generator](https://app-privacy-policy-generator.nisrulz.com/)
+If these terms change, we will publish the new version on this page and update the effective date above.
+
+## Contact
+
+[info@yapplic.com](mailto:info@yapplic.com)
 `,
   },
 };

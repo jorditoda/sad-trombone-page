@@ -8,6 +8,7 @@ function Header() {
   const {
     googlePlayLink,
     appStoreLink,
+    ui,
     home: { header },
   } = useContext(ConfigContext)!;
 
@@ -85,7 +86,7 @@ function Header() {
                     >
                       <img
                         className="h-14"
-                        alt="Get Sad Trombone on Google Play"
+                        alt={ui.googlePlayAlt}
                         src="/stores/google-play.svg"
                         width="180"
                         height="56"
@@ -102,7 +103,7 @@ function Header() {
                     >
                       <img
                         className="h-14"
-                        alt="Download Sad Trombone on the App Store"
+                        alt={ui.appStoreAlt}
                         src="/stores/app-store.svg"
                         width="180"
                         height="56"
@@ -112,43 +113,23 @@ function Header() {
                 )}
               </motion.ul>
               {header.usersDescription && (
-                <div className="not-prose flex items-center gap-2 my-1">
-                  <ul className="avatar-group -space-x-4">
-                    {Array.from(Array(5)).map((_, index) => (
-                      <motion.li
-                        key={index}
-                        initial={{ scale: 0, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ delay: 0.3 + index * 0.2 }}
-                        className="avatar"
-                      >
-                        <div className="w-8">
-                          <img
-                            src={`/avatars/${index + 1}.webp`}
-                            alt={`App user ${index + 1}`}
-                            width="32"
-                            height="32"
-                          />
-                        </div>
-                      </motion.li>
-                    ))}
-                  </ul>
-                  <motion.p
-                    className="text-sm"
-                    initial={{ scale: 0, opacity: 0, y: "100%" }}
-                    animate={{ scale: 1, opacity: 1, y: 0 }}
-                    transition={{ delay: 1.1 }}
-                  >
-                    {header.usersDescription}
-                  </motion.p>
-                </div>
+                <motion.p
+                  className="text-sm my-1 opacity-70"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 0.7 }}
+                  transition={{ delay: 1.1 }}
+                >
+                  {header.usersDescription}
+                </motion.p>
               )}
             </div>
           </div>
           {/* The scroll length below the sticky phone drives the screenshot
               animation. Keep it short: it used to be 300vh, which made the
               hero feel endless on desktop. */}
-          <div className="min-h-[80vh] z-[-1]" ref={ref}>
+          {/* z-0 (not z-[-1]): a negative z-index on this flex item put the
+              phone behind the body background, so it was never visible. */}
+          <div className="min-h-[80vh] relative z-0" ref={ref}>
             <div className="flex justify-center sticky top-28 md:top-40">
               <SVGBlob
                 scrollYProgress={scrollYProgress}
@@ -174,12 +155,13 @@ function Header() {
                       scrollYProgress={scrollYProgress}
                       index={index}
                       totalCount={header.screenshots.length}
+                      alt={ui.screenshotAlt}
                     />
                   ))}
                 </div>
                 <img
                   src="/misc/iphone-frame.webp"
-                  alt="Sad Trombone running on a phone"
+                  alt={ui.phoneAlt}
                   className="relative z-10 h-full"
                 />
               </motion.div>

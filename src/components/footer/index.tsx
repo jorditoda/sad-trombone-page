@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 function Footer() {
   const {
     footer: { links, legalLinks, socials },
+    ui,
   } = useContext(ConfigContext)!;
 
   return (
@@ -86,7 +87,7 @@ function Footer() {
               </motion.a>
             )}
           </div>
-          <div className="flex gap-4 mt-8 mb-4 md:m-0">
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 mt-8 mb-4 md:m-0">
             {legalLinks.termsAndConditions && (
               <motion.a
                 variants={{
@@ -97,7 +98,7 @@ function Footer() {
                 className="font-bold text-primary hover:text-primary/50 lg:whitespace-nowrap"
                 href="/terms-and-conditions"
               >
-                Terms & conditions
+                {ui.termsAndConditions}
               </motion.a>
             )}
             {legalLinks.privacyPolicy && (
@@ -110,7 +111,7 @@ function Footer() {
                 className="font-bold text-primary hover:text-primary/50 lg:whitespace-nowrap"
                 href="/privacy-policy"
               >
-                Privacy policy
+                {ui.privacyPolicy}
               </motion.a>
             )}
             {legalLinks.cookiesPolicy && (
@@ -123,7 +124,7 @@ function Footer() {
                 className="font-bold text-primary hover:text-primary/50 lg:whitespace-nowrap"
                 href="/cookies-policy"
               >
-                Cookies policy
+                {ui.cookiesPolicy}
               </motion.a>
             )}
             <motion.a
@@ -135,7 +136,7 @@ function Footer() {
               className="font-bold text-primary hover:text-primary/50 lg:whitespace-nowrap"
               href="mailto:info@yapplic.com"
             >
-              Contact: info@yapplic.com
+              {ui.contact}: info@yapplic.com
             </motion.a>
           </div>
           <motion.p
@@ -146,7 +147,7 @@ function Footer() {
             transition={{ delay: 1.25 }}
             className="mt-0.5 md:ml-4 md:whitespace-nowrap"
           >
-            All rights reserved © {new Date().getFullYear()}
+            {ui.rights} © {new Date().getFullYear()}
           </motion.p>
         </aside>
       </motion.div>
