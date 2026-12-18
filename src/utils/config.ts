@@ -5,11 +5,13 @@ import type { TemplateConfig } from "./configType";
  * Comments stay in English like the rest of the codebase.
  */
 const templateConfig: TemplateConfig = {
+  lang: "en",
+  homePath: "/",
   name: "Sad Trombone",
   seo: {
-    title: "Sad Trombone — The Classic Fail Sound",
+    title: "Sad Trombone: Fail Sound — Free App for Android and iPhone",
     description:
-      'The saddest fail sound, one tap away. Download Sad Trombone for free on Google Play and play the legendary trombone "wah wah wah" wherever you go.',
+      "Wah wah wah! One tap for every fail, bad joke or awkward silence. The classic sad trombone sound, free on Google Play and the App Store.",
   },
   logo: "/logo.png",
   ogImage: "/og.png",
@@ -19,6 +21,21 @@ const templateConfig: TemplateConfig = {
   showThemeSwitch: true,
   googlePlayLink:
     "https://play.google.com/store/apps/details?id=com.stormfkrs.sadtrombone",
+  appStoreLink: "https://apps.apple.com/app/id6742681740",
+  // English strings. Translations live in `i18n.ts`.
+  ui: {
+    googlePlayAlt: "Get Sad Trombone on Google Play",
+    appStoreAlt: "Download Sad Trombone on the App Store",
+    phoneAlt: "Sad Trombone running on a phone",
+    screenshotAlt: "Sad Trombone app screenshot",
+    stepAlt: "Step",
+    termsAndConditions: "Terms & conditions",
+    privacyPolicy: "Privacy policy",
+    cookiesPolicy: "Cookies policy",
+    contact: "Contact",
+    rights: "All rights reserved",
+    languages: "Language",
+  },
   footer: {
     legalLinks: {
       termsAndConditions: true,
@@ -32,58 +49,55 @@ const templateConfig: TemplateConfig = {
   topNavbar: {
     cta: "Get the app",
     disableWidthAnimation: false,
-    // In-page links for the navbar (empty by default on this single section page).
+    // Language links, filled in by `i18n.ts`.
     links: [],
   },
   appBanner: {
     id: "app-banner",
-    title: "Download Sad Trombone Today!",
-    subtitle: "Free to play, made for laughs with your friends.",
-    screenshots: [
-      "/screenshots/1.png",
-      "/screenshots/2.png",
-      "/screenshots/3.png",
-    ],
+    title: "Get Sad Trombone free",
+    subtitle: "Works offline and starts instantly. For Android and iPhone.",
+    // Raw app screens cropped from the store screenshots (the app UI is
+    // English-only, so every language uses the same ones).
+    screenshots: ["/screens/tap.webp", "/screens/share.webp"],
   },
   home: {
     seo: {
-      title: "Sad Trombone — Download the Free Fail Sound App",
+      title: "Sad Trombone: Fail Sound — Free App for Android and iPhone",
       description:
-        "Tap anywhere and hear the saddest trombone ever. The classic fail sound, free on Google Play.",
+        "Wah wah wah! One tap for every fail, bad joke or awkward silence. The classic sad trombone sound, free on Google Play and the App Store.",
     },
     header: {
-      headline: "Lots of laughs with Sad Trombone",
+      headline: "One tap. Wah wah wah.",
       subtitle:
-        "The classic fail sound, one tap away. Have fun with it all day long.",
-      screenshots: [
-        "/screenshots/3.png",
-        "/screenshots/2.png",
-        "/screenshots/1.png",
-      ],
-      usersDescription: "Join the fun — free on Google Play",
-      // Words 0 and 1 of the headline get the animated highlight.
-      headlineMark: [0, 2],
+        "For every fail, bad joke or awkward silence. The classic fail sound, free for Android and iPhone.",
+      // "tap" shows first; "share" slides in while scrolling.
+      screenshots: ["/screens/tap.webp", "/screens/share.webp"],
+      usersDescription: "Free on Google Play and the App Store",
+      // Words 2 to 4 of the headline ("Wah wah wah.") get the highlight.
+      headlineMark: [2, 5],
     },
     howItWorks: {
       id: "how-it-works",
       title: "How it works",
-      subtitle: "Three simple steps to unleash the world's saddest trombone.",
+      subtitle: "No menus, no sign-up, no waiting.",
+      // Localized store screenshots (same images as the store listings).
       steps: [
         {
-          title: "Install the App",
+          title: "Tap the cat",
           subtitle:
-            "Download Sad Trombone for free from Google Play and open it.",
-          image: "/stock/03.webp",
+            "Tap the cat and the trombone plays. 10 cats, 10 funny sounds: swipe to see them all.",
+          image: "/captures/en/1-boto.webp",
         },
         {
-          title: "Tap anywhere",
-          subtitle: "Tap anywhere on the screen to trigger the sound.",
-          image: "/screenshots/1.png",
+          title: "For every fail",
+          subtitle:
+            "A joke that falls flat, a lost game, a burnt dinner or an awkward silence in a video call.",
+          image: "/captures/en/2-situacio.webp",
         },
         {
-          title: "Sad trombone sound",
-          subtitle: "Hear the famous failure sound, performed by a trombone.",
-          image: "/screenshots/4.png",
+          title: "Send it to friends",
+          subtitle: "Share the app with your friends in one tap.",
+          image: "/captures/en/3-compartir.webp",
         },
       ],
     },

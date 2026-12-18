@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import clsx from "clsx";
 
 function AppBanner() {
-  const { googlePlayLink, appStoreLink, appBanner } =
+  const { googlePlayLink, appStoreLink, appBanner, ui } =
     useContext(ConfigContext)!;
 
   if (!appBanner) return null;
@@ -36,12 +36,12 @@ function AppBanner() {
         }}
       >
         <div className="p-4 bg-primary text-primary-content rounded-t-[var(--rounded-box)] flex flex-col items-center md:flex-row">
-          <div className="flex-1 flex flex-col items-center justify-center min-h-full">
+          <div className="relative z-30 flex-1 flex flex-col items-center justify-center min-h-full">
             <motion.h2
               initial={{ opacity: 0, y: "-100%" }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="mt-0 mb-4 text-4xl md:text-6xl"
+              className="mt-0 mb-4 text-4xl md:text-5xl"
             >
               {appBanner.title}
             </motion.h2>
@@ -68,7 +68,7 @@ function AppBanner() {
                   >
                     <img
                       className="h-14"
-                      alt="Get Sad Trombone on Google Play"
+                      alt={ui.googlePlayAlt}
                       src="/stores/google-play.svg"
                       width="180"
                       height="56"
@@ -85,7 +85,7 @@ function AppBanner() {
                   >
                     <img
                       className="h-14"
-                      alt="Download Sad Trombone on the App Store"
+                      alt={ui.appStoreAlt}
                       src="/stores/app-store.svg"
                       width="180"
                       height="56"
@@ -129,7 +129,7 @@ function AppBanner() {
                   index === 2 && "absolute origin-bottom-right hidden xl:block",
                 )}
               >
-                <IphoneFrame src={src} />
+                <IphoneFrame src={src} alt={ui.screenshotAlt} />
               </motion.div>
             ))}
           </motion.div>

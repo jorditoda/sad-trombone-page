@@ -9,6 +9,7 @@ import SwirlArrowBottom from "./svg/swirlArrowBottom";
 
 function HowItWorks() {
   const {
+    ui,
     home: { howItWorks },
   } = useContext(ConfigContext)!;
 
@@ -106,9 +107,11 @@ function HowItWorks() {
               className="flex-1 flex justify-center"
             >
               <img
-                className="rounded-3xl lg:w-[75%]"
+                className="rounded-3xl shadow-xl w-[75%] max-w-xs"
                 src={step.image}
-                alt={`Step ${index + 1}: ${step.title}`}
+                alt={`${ui.stepAlt} ${index + 1}: ${step.title}`}
+                width="540"
+                height="960"
                 loading="lazy"
                 decoding="async"
               />

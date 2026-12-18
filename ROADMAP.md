@@ -7,7 +7,8 @@ prior context.
 **Status convention:** `[ ]` pending · `[~]` in progress · `[x]` done
 
 **Progress:** Phase 0 ✅ (5/5) · Phase 1 ✅ (5/5) · Phase 2 ✅ (3/3) ·
-Phase 3 ✅ (3/3) · Phase 4 ✅ (4/4) · Phase 5 ✅ (3/3) · Phase 6 ✅ (5/5)
+Phase 3 ✅ (3/3) · Phase 4 ✅ (4/4) · Phase 5 ✅ (3/3) · Phase 6 ✅ (5/5) ·
+Phase 7 ✅ (4/4)
 
 **Global Definition of Done (applies to every epic):**
 
@@ -364,9 +365,40 @@ Hero is the page `<h1>`; `HowItWorks` sections are `<h2>`.
 
 ---
 
+# PHASE 7 — Store listing alignment ✅ COMPLETED (2026-12)
+
+Goal: the landing page drives installs, so it mirrors the new Google Play /
+App Store listing and links to both stores.
+
+## E7.1 · Both stores — ✅ [x]
+
+`appStoreLink` set (`https://apps.apple.com/app/id6742681740`); badges show in
+the hero, banner and mobile menu; `/app` redirects iOS to the App Store.
+JSON-LD `operatingSystem` is now `Android, iOS`.
+
+## E7.2 · Listing copy in 4 languages — ✅ [x]
+
+Home page in `en`, `es`, `ca`, `pt-BR` (`/`, `/es/`, `/ca/`, `/pt-br/`), copy
+taken from each store listing. `src/utils/i18n.ts` + `src/pages/[lang]/`.
+`<html lang>`, `og:locale` and `hreflang` alternates (+ `x-default`) per page.
+Language switcher in the navbar.
+
+## E7.3 · Real screenshots — ✅ [x]
+
+Hero and banner use raw app screens cropped from the store screenshots
+(`public/screens/`). "How it works" shows the localized store screenshots
+(`public/captures/<lang>/`, 540×960 WebP). Closes K1.
+
+## E7.4 · Hero phone visible — ✅ [x]
+
+The hero phone column had `z-[-1]` on a flex item, which put it behind the
+body background: the phone never showed. Now `relative z-0`.
+
+---
+
 # Known issues (open)
 
-## K1 · Duplicate screenshots — ⬜ [ ]
+## K1 · Duplicate screenshots — ✅ [x] (fixed in E7.3)
 
 `public/screenshots/1.png` … `4.png` are **byte-identical** (same MD5). The hero
 shows the same image four times.

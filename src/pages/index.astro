@@ -1,10 +1,13 @@
 ---
 import HomePage from "@modules/home";
 import Layout from "Layout.astro";
-import config from "utils/config";
+import { getConfig } from "utils/i18n";
+
+const config = getConfig("en");
 ---
 
 <Layout
+  alternates
   backgroundGrid={config.backgroundGrid}
   forceTheme={config.forceTheme}
   logo={config.logo}

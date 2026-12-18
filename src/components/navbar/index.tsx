@@ -14,6 +14,8 @@ function Navbar() {
     topNavbar,
     googlePlayLink,
     appStoreLink,
+    homePath,
+    ui,
   } = useContext(ConfigContext)!;
 
   const [isMobileNavVisible, setIsMobileNavVisible] = useState(false);
@@ -53,7 +55,7 @@ function Navbar() {
           )}
         />
         <div className="navbar-start">
-          <a href="/" className="flex items-center">
+          <a href={homePath} className="flex items-center">
             <img
               className="h-16"
               src={logo}
@@ -75,11 +77,17 @@ function Navbar() {
         <div className="navbar-end hidden font-semibold md:flex">
           <ul className="flex gap-4 px-1 items-center">
             {showThemeSwitch && <ThemeSwitcher />}
+            {/* Language switcher: links to each localized home page. */}
             {topNavbar.links.map(({ title, href }, index) => (
               <li key={index}>
                 <a
-                  className="text-sm whitespace-nowrap link link-hover"
+                  className={clsx(
+                    "text-sm whitespace-nowrap link link-hover",
+                    href === homePath ? "text-primary" : "opacity-60",
+                  )}
                   href={href}
+                  aria-current={href === homePath ? "page" : undefined}
+                  aria-label={`${ui.languages}: ${title}`}
                 >
                   {title}
                 </a>
@@ -99,19 +107,28 @@ function Navbar() {
         listClassName="absolute bg-base-100 top-20 shadow-lg rounded-b-lg w-full px-4 flex flex-col gap-2 md:hidden"
         isVisible={isMobileNavVisible}
       >
-        {topNavbar.links.map(({ title, href }, index) => (
-          <motion.a
-            key={index}
-            className="btn btn-ghost w-full"
-            href={href}
-            variants={{
-              show: { x: 0 },
-              hidden: { x: "-100%" },
-            }}
-          >
-            {title}
-          </motion.a>
-        ))}
+        <motion.div
+          className="flex justify-center gap-2"
+          aria-label={ui.languages}
+          variants={{
+            show: { x: 0 },
+            hidden: { x: "-100%" },
+          }}
+        >
+          {topNavbar.links.map(({ title, href }, index) => (
+            <a
+              key={index}
+              className={clsx(
+                "btn btn-sm",
+                href === homePath ? "btn-primary" : "btn-ghost",
+              )}
+              href={href}
+              aria-current={href === homePath ? "page" : undefined}
+            >
+              {title}
+            </a>
+          ))}
+        </motion.div>
         <motion.ul
           variants={{
             show: { opacity: 1, y: 0 },
@@ -128,7 +145,7 @@ function Navbar() {
               >
                 <img
                   className="h-12"
-                  alt="Get Sad Trombone on Google Play"
+                  alt={ui.googlePlayAlt}
                   src="/stores/google-play.svg"
                   width="160"
                   height="48"
@@ -141,7 +158,7 @@ function Navbar() {
               <a href={appStoreLink} target="_blank" rel="noopener noreferrer">
                 <img
                   className="h-12"
-                  alt="Download Sad Trombone on the App Store"
+                  alt={ui.appStoreAlt}
                   src="/stores/app-store.svg"
                   width="160"
                   height="48"

@@ -1,7 +1,9 @@
 ---
 import PrivacyPolicyPage from "@modules/privacyPolicy";
 import Layout from "Layout.astro";
-import config from "utils/config";
+import { getConfig } from "utils/i18n";
+
+const config = getConfig("en");
 ---
 
 <Layout

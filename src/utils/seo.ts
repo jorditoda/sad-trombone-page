@@ -2,8 +2,8 @@
  * JSON-LD structured data.
  *
  * Only facts that are actually known about the app are declared:
- *   · price 0 (the Google Play listing is free)
- *   · downloadUrl taken from the config (the real store link)
+ *   · price 0 (free on Google Play and the App Store)
+ *   · downloadUrl / installUrl taken from the config (the real store links)
  *
  * `aggregateRating` and `softwareVersion` are intentionally NOT included:
  * there is no verified data for them, and inventing values is against
@@ -16,8 +16,7 @@ export const APP = {
   price: "0",
   priceCurrency: "EUR",
   category: "EntertainmentApplication",
-  /** Sad Trombone is currently Android-only. */
-  operatingSystem: "Android",
+  operatingSystem: "Android, iOS",
   /** Publisher, from the "Yapplic" branding used in the legal pages. */
   publisher: "Yapplic",
 } as const;
@@ -43,6 +42,7 @@ export function buildJsonLd({ config, url, breadcrumb }: JsonLdOptions) {
       operatingSystem: APP.operatingSystem,
       description: config.seo.description,
       url: base,
+      inLanguage: config.lang,
       image,
       downloadUrl: config.googlePlayLink,
       installUrl: config.appStoreLink,

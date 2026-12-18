@@ -1,0 +1,33 @@
+---
+import HomePage from "@modules/home";
+import Layout from "Layout.astro";
+import type { Locale } from "utils/configType";
+import { getConfig, locales } from "utils/i18n";
+
+// One home page per non-English language: /es/, /ca/, /pt-br/.
+export function getStaticPaths() {
+  return locales
+    .filter((l) => l.lang !== "en")
+    .map((l) => ({
+      params: { lang: l.path.replaceAll("/", "") },
+      props: { lang: l.lang },
+    }));
+}
+
+const { lang } = Astro.props as { lang: Locale };
+const config = getConfig(lang);
+---
+
+<Layout
+  alternates
+  backgroundGrid={config.backgroundGrid}
+  forceTheme={config.forceTheme}
+  lang={lang}
+  logo={config.logo}
+  name={config.name}
+  ogImage={config.ogImage}
+  seo={config.home.seo}
+  theme={config.theme}
+>
+  <HomePage client:load config={config} />
+</Layout>

@@ -1,7 +1,9 @@
 # Sad Trombone — Landing Page
 
-Landing page for **Sad Trombone**, an Android app that plays the classic sad
-trombone _wah-wah-wah_ sound on demand. Built with **Astro 4 + React +
+Landing page for **Sad Trombone**, an Android and iOS app that plays the classic
+sad trombone _wah-wah-wah_ sound on demand. The home page is available in
+English (`/`), Spanish (`/es/`), Catalan (`/ca/`) and Brazilian Portuguese
+(`/pt-br/`); legal pages are English-only. Built with **Astro 4 + React +
 Tailwind CSS + daisyUI** and deployed to GitHub Pages.
 
 Live site: <https://sadtrombone.yapplic.com>
@@ -20,24 +22,28 @@ Requires Node 22 and pnpm 9.15.9 (pinned via `packageManager`).
 
 ## Content
 
-All editable copy lives in `src/utils/config.ts` — the single source of truth
-for text, links, SEO metadata and the rendered sections. `configType.ts` only
-declares the sections the page actually renders.
+English copy, links and SEO metadata live in `src/utils/config.ts`.
+Translations of the home page live in `src/utils/i18n.ts`, which builds the
+config of each language with `getConfig(lang)`. The copy follows the Google
+Play / App Store listing of each language.
 
 ## Structure
 
 ```text
 src/
 ├── Layout.astro        # <head>: canonical, OG/Twitter, JSON-LD, icons
-├── pages/              # index, app (noindex redirect), 3 legal pages
+├── pages/              # index, [lang]/index (es, ca, pt-br), app (noindex redirect), 3 legal pages
 ├── modules/            # page-level React modules (home, policies)
 ├── components/         # shared React components (navbar, footer, ...)
 └── utils/
-    ├── config.ts       # content (edit here)
+    ├── config.ts       # English content (edit here)
+    ├── i18n.ts         # es / ca / pt-BR translations + getConfig()
     ├── configType.ts   # config types
     └── seo.ts          # JSON-LD builder (SoftwareApplication + breadcrumbs)
 public/
-├── screenshots/        # app screenshots used in the hero
+├── screens/            # raw app screens (hero + banner)
+├── captures/<lang>/    # localized store screenshots (How it works)
+├── app-ads.txt         # AdMob authorized sellers
 ├── og.png              # 1200×630 social card
 ├── favicon.png         # 32×32
 ├── apple-touch-icon.png# 180×180
