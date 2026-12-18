@@ -21,6 +21,8 @@ interface Props
   lang?: Locale;
   /** Adds hreflang links to every localized home page. */
   alternates?: boolean;
+  /** English home only: send first-time visitors to their language. */
+  autoLocale?: boolean;
 }
 
 const {
@@ -34,7 +36,12 @@ const {
   breadcrumb,
   lang = "en",
   alternates = false,
+  autoLocale = false,
 } = Astro.props;
+
+const localePaths = Object.fromEntries(
+  locales.map((l) => [l.lang.slice(0, 2), l.path]),
+);
 
 const locale = getLocale(lang);
 const site = Astro.site ?? Astro.url;
@@ -116,6 +123,9 @@ const jsonLd = buildJsonLd({
     <meta name="twitter:description" content={seo.description} />
     <meta name="twitter:image" content={socialImage} />
 
+    <!-- iOS Safari "Open in App Store" banner -->
+    <meta name="apple-itunes-app" content="app-id=6742681740" />
+
     <!-- Structured data -->
     <script
       type="application/ld+json"
@@ -135,9 +145,36 @@ const jsonLd = buildJsonLd({
         // localStorage can be blocked (private mode, iframes): keep default.
       }
     </script>
+    <script is:inline define:vars={{ autoLocale, localePaths }}>
+      // English home only: on a first visit, open the page in the browser
+      // language (es, ca, pt). A language picked in the menu always wins.
+      try {
+        if (autoLocale) {
+          const picked = localStorage.getItem("lang");
+          const browser = (navigator.languages || [navigator.language])
+            .map((l) => (l || "").slice(0, 2).toLowerCase())
+            .find((l) => l in localePaths);
+          const target = picked || (browser && localePaths[browser]);
+          if (target && target !== "/") location.replace(target);
+        }
+      } catch (e) {
+        // localStorage blocked: stay on the English page.
+      }
+    </script>
   </head>
   <body class="relative bg-base-100 text-base-content">
     {backgroundGrid && <div class="backgroundGrid" aria-hidden="true" />}
     <slot />
+    <script is:inline>
+      // Remember the language picked in the menu (see autoLocale above).
+      document.addEventListener("click", (event) => {
+        const link =
+          event.target.closest && event.target.closest("[data-lang-link]");
+        if (!link) return;
+        try {
+          localStorage.setItem("lang", link.getAttribute("data-lang-link"));
+        } catch (e) {}
+      });
+    </script>
   </body>
 </html>

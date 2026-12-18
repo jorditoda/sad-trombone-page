@@ -113,36 +113,14 @@ function Header() {
                 )}
               </motion.ul>
               {header.usersDescription && (
-                <div className="not-prose flex items-center gap-2 my-1">
-                  <ul className="avatar-group -space-x-4">
-                    {Array.from(Array(5)).map((_, index) => (
-                      <motion.li
-                        key={index}
-                        initial={{ scale: 0, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ delay: 0.3 + index * 0.2 }}
-                        className="avatar"
-                      >
-                        <div className="w-8">
-                          <img
-                            src={`/avatars/${index + 1}.webp`}
-                            alt=""
-                            width="32"
-                            height="32"
-                          />
-                        </div>
-                      </motion.li>
-                    ))}
-                  </ul>
-                  <motion.p
-                    className="text-sm"
-                    initial={{ scale: 0, opacity: 0, y: "100%" }}
-                    animate={{ scale: 1, opacity: 1, y: 0 }}
-                    transition={{ delay: 1.1 }}
-                  >
-                    {header.usersDescription}
-                  </motion.p>
-                </div>
+                <motion.p
+                  className="text-sm my-1 opacity-70"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 0.7 }}
+                  transition={{ delay: 1.1 }}
+                >
+                  {header.usersDescription}
+                </motion.p>
               )}
             </div>
           </div>

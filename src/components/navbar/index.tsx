@@ -86,6 +86,7 @@ function Navbar() {
                     href === homePath ? "text-primary" : "opacity-60",
                   )}
                   href={href}
+                  data-lang-link={href}
                   aria-current={href === homePath ? "page" : undefined}
                   aria-label={`${ui.languages}: ${title}`}
                 >
@@ -95,7 +96,10 @@ function Navbar() {
             ))}
           </ul>
           {topNavbar.cta && (
-            <a href="/app" className="ml-3 btn btn-primary btn-outline py-4">
+            <a
+              href="#app-banner"
+              className="ml-3 btn btn-primary btn-outline py-4"
+            >
               {topNavbar.cta}
             </a>
           )}
@@ -123,6 +127,7 @@ function Navbar() {
                 href === homePath ? "btn-primary" : "btn-ghost",
               )}
               href={href}
+              data-lang-link={href}
               aria-current={href === homePath ? "page" : undefined}
             >
               {title}

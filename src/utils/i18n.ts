@@ -71,14 +71,14 @@ type Translation = {
 const translations: Record<Exclude<Locale, "en">, Translation> = {
   es: {
     seo: {
-      title: "Trombón triste: sonido fail — App gratis para Android y iPhone",
+      title: "Trombón triste: sonido fail — Gratis en Android y iPhone",
       description:
         "¡Wah wah wah! Un toque para cada fallo, chiste malo o silencio incómodo. El clásico sonido del trombón triste, gratis en Google Play y App Store.",
     },
     cta: "Descargar la app",
     ui: {
       googlePlayAlt: "Disponible en Google Play",
-      appStoreAlt: "Descárgalo en App Store",
+      appStoreAlt: "Descárgalo en el App Store",
       phoneAlt: "Trombón triste en un móvil",
       screenshotAlt: "Captura de la app Trombón triste",
       stepAlt: "Paso",
@@ -96,12 +96,13 @@ const translations: Record<Exclude<Locale, "en">, Translation> = {
       headline: "Un toque. Wah wah wah.",
       subtitle:
         "Para cada fallo, chiste malo o silencio incómodo. El sonido de fracaso de toda la vida, gratis para Android y iPhone.",
-      usersDescription: "Gratis en Google Play y App Store",
+      usersDescription: "Sin registro · Funciona sin conexión",
       headlineMark: [2, 5],
     },
     howItWorks: {
       title: "Cómo funciona",
-      subtitle: "Sin menús, sin registro, sin esperas.",
+      subtitle:
+        "10 sonidos graciosos, 10 gatos. Sin menús, sin registro, sin esperas.",
       steps: [
         [
           "Toca el gato",
@@ -120,7 +121,7 @@ const translations: Record<Exclude<Locale, "en">, Translation> = {
   },
   ca: {
     seo: {
-      title: "Trombó trist: so de fracàs — App gratis per a Android i iPhone",
+      title: "Trombó trist: so de fracàs — Gratis a Android i iPhone",
       description:
         "Wah wah wah! Un toc per a cada pífia, acudit dolent o silenci incòmode. El so clàssic del trombó trist, gratis a Google Play i l'App Store.",
     },
@@ -145,12 +146,13 @@ const translations: Record<Exclude<Locale, "en">, Translation> = {
       headline: "Un toc. Wah wah wah.",
       subtitle:
         "Per a cada pífia, acudit dolent o silenci incòmode. El so de fracàs de tota la vida, gratis per a Android i iPhone.",
-      usersDescription: "Gratis a Google Play i l'App Store",
+      usersDescription: "Sense registre · Funciona sense connexió",
       headlineMark: [2, 5],
     },
     howItWorks: {
       title: "Com funciona",
-      subtitle: "Sense menús, sense registre, sense esperes.",
+      subtitle:
+        "10 sons divertits, 10 gats. Sense menús, sense registre, sense esperes.",
       steps: [
         [
           "Toca el gat",
@@ -166,7 +168,7 @@ const translations: Record<Exclude<Locale, "en">, Translation> = {
   },
   "pt-BR": {
     seo: {
-      title: "Trombone triste: som de falha — App grátis para Android e iPhone",
+      title: "Trombone triste: som de falha — Grátis no Android e iPhone",
       description:
         "Wah wah wah! Um toque para cada mancada, piada ruim ou silêncio constrangedor. O clássico som do trombone triste, grátis no Google Play e na App Store.",
     },
@@ -191,12 +193,13 @@ const translations: Record<Exclude<Locale, "en">, Translation> = {
       headline: "Um toque. Wah wah wah.",
       subtitle:
         "Para cada mancada, piada ruim ou silêncio constrangedor. O som de fracasso clássico, grátis para Android e iPhone.",
-      usersDescription: "Grátis no Google Play e na App Store",
+      usersDescription: "Sem cadastro · Funciona sem internet",
       headlineMark: [2, 5],
     },
     howItWorks: {
       title: "Como funciona",
-      subtitle: "Sem menus, sem cadastro, sem espera.",
+      subtitle:
+        "10 sons engraçados, 10 gatos. Sem menus, sem cadastro, sem espera.",
       steps: [
         [
           "Toque no gato",
@@ -204,7 +207,7 @@ const translations: Record<Exclude<Locale, "en">, Translation> = {
         ],
         [
           "Para cada mancada",
-          "A piada de um amigo que ninguém riu, uma partida perdida, o jantar queimado ou aquele silêncio constrangedor na chamada de vídeo.",
+          "A piada do amigo que não teve graça, uma partida perdida, o jantar queimado ou aquele silêncio constrangedor na chamada de vídeo.",
         ],
         [
           "Mande para os amigos",
@@ -226,6 +229,12 @@ export function getConfig(lang: Locale = "en"): TemplateConfig {
     title: short,
     href: path,
   }));
+  // utm_* in the Play Store referrer show up in Play Console > Acquisition
+  // reports, so installs coming from this website (and its language) can be
+  // counted. The App Store needs a provider token for that, so it stays plain.
+  const googlePlayLink = `${baseConfig.googlePlayLink}&referrer=${encodeURIComponent(
+    `utm_source=website&utm_medium=landing&utm_campaign=${locale.lang}`,
+  )}`;
   const steps = baseConfig.home.howItWorks!.steps.map((step) => ({
     ...step,
     image: step.image.replace("/captures/en/", `/captures/${locale.captures}/`),
@@ -234,6 +243,7 @@ export function getConfig(lang: Locale = "en"): TemplateConfig {
   if (lang === "en") {
     return {
       ...baseConfig,
+      googlePlayLink,
       topNavbar: { ...baseConfig.topNavbar, links: languageLinks },
     };
   }
@@ -243,6 +253,7 @@ export function getConfig(lang: Locale = "en"): TemplateConfig {
     ...baseConfig,
     lang,
     homePath: locale.path,
+    googlePlayLink,
     seo: t.seo,
     ui: t.ui,
     topNavbar: { ...baseConfig.topNavbar, cta: t.cta, links: languageLinks },
