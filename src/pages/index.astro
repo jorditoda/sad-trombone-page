@@ -1,21 +1,5 @@
 ---
-import HomePage from "@modules/home";
-import Layout from "Layout.astro";
-import { getConfig } from "utils/i18n";
-
-const config = getConfig("en");
+import HomePage from "../components/HomePage.astro";
 ---
 
-<Layout
-  alternates
-  autoLocale
-  backgroundGrid={config.backgroundGrid}
-  forceTheme={config.forceTheme}
-  logo={config.logo}
-  name={config.name}
-  ogImage={config.ogImage}
-  seo={config.home.seo}
-  theme={config.theme}
->
-  <HomePage client:load config={config} />
-</Layout>
+<HomePage lang="en" />

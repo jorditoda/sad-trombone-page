@@ -1,22 +1,30 @@
 ---
-import AppRedirectionPage from "@modules/app";
-import Layout from "Layout.astro";
-import { getConfig } from "utils/i18n";
+import Base from "../layouts/Base.astro";
+import { googlePlayLink, site } from "../utils/site";
 
-const config = getConfig("en");
+// /app: one link (and the QR code on the home page) for both stores.
+// Phones go to their store; anything else lands on the home page.
+const playLink = googlePlayLink("qr");
+const appStoreLink = site.appStoreLink;
 ---
 
-<!-- Store redirect page: useful for the in-app browser and store badges,
-     but without SEO value, so it is marked as noindex. -->
-<Layout
-  backgroundGrid={config.backgroundGrid}
-  forceTheme={config.forceTheme}
-  logo={config.logo}
-  name={config.name}
+<Base
+  title="Sad Trombone — Download"
+  description="Download Sad Trombone for Android or iPhone."
   noindex
-  ogImage={config.ogImage}
-  seo={config.seo}
-  theme={config.theme}
 >
-  <AppRedirectionPage client:load config={config} />
-</Layout>
+  <script is:inline define:vars={{ playLink, appStoreLink }}>
+    var ua = navigator.userAgent || "";
+    var isIos =
+      /iPad|iPhone|iPod/.test(ua) ||
+      (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (/android/i.test(ua)) location.replace(playLink);
+    else if (isIos) location.replace(appStoreLink);
+    else location.replace("/#download");
+  </script>
+  <main class="grid min-h-screen place-items-center p-6 text-center">
+    <p class="text-lg font-bold">
+      <a href="/#download" class="underline">sadtrombone.yapplic.com</a>
+    </p>
+  </main>
+</Base>

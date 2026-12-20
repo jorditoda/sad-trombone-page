@@ -1,20 +1,12 @@
 ---
-import TermsAndConditionsPage from "@modules/termsAndConditions";
-import Layout from "Layout.astro";
-import { getConfig } from "utils/i18n";
-
-const config = getConfig("en");
+import Legal from "../layouts/Legal.astro";
+import { Content } from "../legal/terms-and-conditions.md";
 ---
 
-<Layout
-  backgroundGrid={config.backgroundGrid}
-  breadcrumb={{ name: "Terms and Conditions" }}
-  forceTheme={config.forceTheme}
-  logo={config.logo}
-  name={config.name}
-  ogImage={config.ogImage}
-  seo={config.termsAndConditions.seo}
-  theme={config.theme}
+<Legal
+  title="Terms and Conditions — Sad Trombone"
+  description="The terms and conditions that govern the use of Sad Trombone."
+  name="Terms and Conditions"
 >
-  <TermsAndConditionsPage client:load config={config} />
-</Layout>
+  <Content />
+</Legal>

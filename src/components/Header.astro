@@ -1,0 +1,79 @@
+---
+import { getLocale, locales, strings, type Lang } from "../i18n/strings";
+
+interface Props {
+  lang: Lang;
+  /** In-page links (home page only). */
+  sections?: boolean;
+}
+
+const { lang, sections = false } = Astro.props;
+const t = strings[lang];
+const home = getLocale(lang).path;
+const anchor = (id: string) => (sections ? `#${id}` : `${home}#${id}`);
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-ink/5 bg-sun-300/90 backdrop-blur"
+>
+  <nav
+    class="container-page flex h-16 items-center gap-4"
+    aria-label={t.appName}
+  >
+    <a href={home} class="flex items-center gap-2 font-black tracking-tight">
+      <img src="/logo.png" alt="" width="40" height="40" class="h-10 w-10" />
+      <span class="whitespace-nowrap text-base sm:text-lg">{t.appName}</span>
+    </a>
+    <div class="ml-auto hidden items-center gap-6 font-semibold md:flex">
+      <a href={anchor("sounds")} class="hover:underline">{t.nav.sounds}</a>
+      <a href={anchor("faq")} class="hover:underline">{t.nav.faq}</a>
+    </div>
+    <details class="group relative ml-auto md:ml-0">
+      <summary
+        class="flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 font-bold hover:bg-ink/5 [&::-webkit-details-marker]:hidden"
+        aria-label={t.nav.language}
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          class="h-5 w-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="12" cy="12" r="9"></circle>
+          <path
+            d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"
+          ></path>
+        </svg>
+        {getLocale(lang).short}
+      </summary>
+      <ul
+        class="absolute right-0 mt-2 w-44 overflow-hidden rounded-2xl bg-white py-1 shadow-card"
+      >
+        {
+          locales.map((l) => (
+            <li>
+              <a
+                href={l.path}
+                hreflang={l.lang}
+                lang={l.lang}
+                data-lang-link={l.path}
+                aria-current={l.lang === lang ? "page" : undefined}
+                class:list={[
+                  "block px-4 py-2 hover:bg-sun-100",
+                  l.lang === lang && "font-bold",
+                ]}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+    <a href={anchor("download")} class="btn-ink !px-4 !py-2 text-sm md:!px-5">
+      {t.nav.download}
+    </a>
+  </nav>
+</header>

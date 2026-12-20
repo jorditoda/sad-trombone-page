@@ -1,7 +1,12 @@
 ---
-import "@styles/styles.scss";
-import baseConfig from "utils/config";
-import { sharedSounds, soundGooglePlayLink, type SharedSound } from "utils/sounds";
+import "../../styles.css";
+import { strings } from "../../i18n/strings";
+import { site } from "../../utils/site";
+import {
+  sharedSounds,
+  soundGooglePlayLink,
+  type SharedSound,
+} from "../../utils/sounds";
 
 // One page per sound shared from the app: /s/<slug>/.
 // With the app installed, the phone opens the app and never loads this page.
@@ -15,18 +20,19 @@ export function getStaticPaths() {
 }
 
 const { sound } = Astro.props as { sound: SharedSound };
-const site = Astro.site ?? Astro.url;
-const canonical = new URL(`/s/${sound.slug}`, site).href;
-const googlePlayLink = soundGooglePlayLink(baseConfig.googlePlayLink!, sound.slug);
-const appStoreLink = baseConfig.appStoreLink!;
+const base = Astro.site ?? Astro.url;
+const canonical = new URL(`/s/${sound.slug}`, base).href;
+const googlePlayLink = soundGooglePlayLink(site.googlePlayLink, sound.slug);
+const appStoreLink = site.appStoreLink;
+const badges = strings.en.badges;
 const title = "Wah wah wah 🎺 Sad Trombone";
 const description =
   "Someone sent you a fail sound. Get Sad Trombone to play it: one tap for every fail, bad joke or awkward silence.";
-const ogImage = new URL(baseConfig.ogImage, site).href;
+const ogImage = new URL("/og/en.png", base).href;
 
 // Shown only on computers (and for a moment on phones), in the browser
 // language. Keys match the first two letters of navigator.language.
-const strings = {
+const soundStrings = {
   en: {
     title: "Someone sent you a fail sound 🎺",
     text: "Open it in Sad Trombone. Free on Android and iPhone.",
@@ -47,7 +53,7 @@ const strings = {
 ---
 
 <!doctype html>
-<html lang="en" data-theme={baseConfig.theme}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -56,7 +62,7 @@ const strings = {
       var ua = navigator.userAgent || "";
       var isIos =
         /iPad|iPhone|iPod/.test(ua) ||
-        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
       if (/android/i.test(ua)) location.replace(googlePlayLink);
       else if (isIos) location.replace(appStoreLink);
     </script>
@@ -68,7 +74,7 @@ const strings = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta
       name="apple-itunes-app"
-      content={`app-id=6742681740, app-argument=${canonical}`}
+      content={`app-id=${site.appStoreId}, app-argument=${canonical}`}
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Sad Trombone" />
@@ -83,40 +89,51 @@ const strings = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
   </head>
-  <body class="bg-base-100 text-base-content">
+  <body class="bg-gradient-to-b from-sun-300 to-sun-500">
     <main
-      class="min-h-screen flex flex-col items-center justify-center gap-6 p-6 text-center"
+      class="flex min-h-screen flex-col items-center justify-center gap-6 p-6 text-center"
     >
       <img
         src={sound.image}
         alt={sound.alt}
         width="240"
         height="240"
-        class="w-60 h-60 object-contain"
+        class="h-60 w-60 rounded-[2rem] bg-white object-contain p-4 shadow-card"
       />
-      <h1 id="sound-title" class="text-2xl md:text-3xl font-bold max-w-md">
-        {strings.en.title}
+      <h1
+        id="sound-title"
+        class="max-w-md text-3xl font-black tracking-tight md:text-4xl"
+      >
+        {soundStrings.en.title}
       </h1>
-      <p id="sound-text" class="max-w-md">{strings.en.text}</p>
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href={googlePlayLink} aria-label={baseConfig.ui.googlePlayAlt}>
+      <p id="sound-text" class="max-w-md text-lg font-medium text-ink-soft">
+        {soundStrings.en.text}
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href={googlePlayLink} rel="noopener">
           <img
             src="/stores/google-play.svg"
-            alt={baseConfig.ui.googlePlayAlt}
-            class="h-14"
+            alt={badges.googlePlay}
+            width="180"
+            height="56"
+            class="h-14 w-auto"
           />
         </a>
-        <a href={appStoreLink} aria-label={baseConfig.ui.appStoreAlt}>
+        <a href={appStoreLink} rel="noopener">
           <img
             src="/stores/app-store.svg"
-            alt={baseConfig.ui.appStoreAlt}
-            class="h-14"
+            alt={badges.appStore}
+            width="180"
+            height="56"
+            class="h-14 w-auto"
           />
         </a>
       </div>
-      <a href="/" class="link text-sm">sadtrombone.yapplic.com</a>
+      <a href="/" class="text-sm font-semibold underline"
+        >sadtrombone.yapplic.com</a
+      >
     </main>
-    <script is:inline define:vars={{ strings }}>
+    <script is:inline define:vars={{ strings: soundStrings }}>
       var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
       var t = strings[lang];
       if (t) {

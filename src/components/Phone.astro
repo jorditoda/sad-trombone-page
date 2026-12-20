@@ -1,0 +1,33 @@
+---
+interface Props {
+  alt: string;
+}
+const { alt } = Astro.props;
+---
+
+<!-- Same look as the store screenshots: a phone on a warm background with
+     "wah" words floating over its edges. -->
+<div class="relative mx-auto w-[230px] sm:w-[300px]">
+  <div class="relative rounded-[2.75rem] bg-ink p-3 shadow-phone">
+    <img
+      src="/screens/tap.webp"
+      alt={alt}
+      width="444"
+      height="988"
+      fetchpriority="high"
+      class="block aspect-[444/988] w-full rounded-[2.1rem] object-cover"
+    />
+  </div>
+  <span
+    class="wah -left-12 top-[30%] -rotate-12 text-5xl sm:-left-16 sm:text-6xl"
+    aria-hidden="true">wah</span
+  >
+  <span
+    class="wah -right-12 top-[48%] rotate-6 text-5xl sm:-right-16 sm:text-6xl"
+    aria-hidden="true">wah</span
+  >
+  <span
+    class="wah -left-8 top-[70%] -rotate-3 text-4xl sm:-left-12 sm:text-5xl"
+    aria-hidden="true">wah…</span
+  >
+</div>
