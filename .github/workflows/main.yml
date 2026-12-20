@@ -74,11 +74,24 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      # Same as actions/upload-pages-artifact@v4, minus its
+      # --exclude=".[^/]*": that drops dist/.well-known/, and Android App
+      # Links and iOS Universal Links need assetlinks.json and
+      # apple-app-site-association from there (sound links in the app).
+      - name: Archive artifact
+        run: |
+          test -f dist/.well-known/assetlinks.json
+          test -f dist/.well-known/apple-app-site-association
+          tar --dereference --hard-dereference --directory dist \
+            -cvf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
+
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-artifact@v4
         with:
-          # Upload dist repository
-          path: ./dist
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
       - name: Deploy to GitHub Pages
         id: deployment

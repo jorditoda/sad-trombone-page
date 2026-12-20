@@ -17,13 +17,16 @@ export default defineConfig({
       },
     },
   },
-  // /app is a redirect page marked as noindex: keep it out of the sitemap.
+  // /app and the sound pages (/s/<slug>/) are redirect pages marked as
+  // noindex: keep them out of the sitemap.
   // The sitemap integration is pinned to 3.2.1: 3.3+ uses the Astro 5 routing
   // API and fails at build time with Astro 4 ("Cannot read properties of
   // undefined"). Revisit when upgrading to Astro 5.
   integrations: [
     react(),
     tailwind(),
-    sitemap({ filter: (page) => !page.endsWith("/app/") }),
+    sitemap({
+      filter: (page) => !page.endsWith("/app/") && !page.includes("/s/"),
+    }),
   ],
 });

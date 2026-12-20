@@ -1,0 +1,129 @@
+---
+import "@styles/styles.scss";
+import baseConfig from "utils/config";
+import { sharedSounds, soundGooglePlayLink, type SharedSound } from "utils/sounds";
+
+// One page per sound shared from the app: /s/<slug>/.
+// With the app installed, the phone opens the app and never loads this page.
+// Without it, the page sends the person straight to their store; on a
+// computer it shows both store badges.
+export function getStaticPaths() {
+  return sharedSounds.map((sound) => ({
+    params: { slug: sound.slug },
+    props: { sound },
+  }));
+}
+
+const { sound } = Astro.props as { sound: SharedSound };
+const site = Astro.site ?? Astro.url;
+const canonical = new URL(`/s/${sound.slug}`, site).href;
+const googlePlayLink = soundGooglePlayLink(baseConfig.googlePlayLink!, sound.slug);
+const appStoreLink = baseConfig.appStoreLink!;
+const title = "Wah wah wah 🎺 Sad Trombone";
+const description =
+  "Someone sent you a fail sound. Get Sad Trombone to play it: one tap for every fail, bad joke or awkward silence.";
+const ogImage = new URL(baseConfig.ogImage, site).href;
+
+// Shown only on computers (and for a moment on phones), in the browser
+// language. Keys match the first two letters of navigator.language.
+const strings = {
+  en: {
+    title: "Someone sent you a fail sound 🎺",
+    text: "Open it in Sad Trombone. Free on Android and iPhone.",
+  },
+  es: {
+    title: "Te han enviado un sonido de fail 🎺",
+    text: "Ábrelo en Trombón triste. Gratis en Android y iPhone.",
+  },
+  ca: {
+    title: "T'han enviat un so de fracàs 🎺",
+    text: "Obre'l amb Trombó trist. Gratis a Android i iPhone.",
+  },
+  pt: {
+    title: "Te mandaram um som de fail 🎺",
+    text: "Abra no Trombone triste. Grátis no Android e no iPhone.",
+  },
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme={baseConfig.theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script is:inline define:vars={{ googlePlayLink, appStoreLink }}>
+      // No app (otherwise the phone would have opened it): go to the store.
+      var ua = navigator.userAgent || "";
+      var isIos =
+        /iPad|iPhone|iPod/.test(ua) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (/android/i.test(ua)) location.replace(googlePlayLink);
+      else if (isIos) location.replace(appStoreLink);
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta
+      name="apple-itunes-app"
+      content={`app-id=6742681740, app-argument=${canonical}`}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sad Trombone" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body class="bg-base-100 text-base-content">
+    <main
+      class="min-h-screen flex flex-col items-center justify-center gap-6 p-6 text-center"
+    >
+      <img
+        src={sound.image}
+        alt={sound.alt}
+        width="240"
+        height="240"
+        class="w-60 h-60 object-contain"
+      />
+      <h1 id="sound-title" class="text-2xl md:text-3xl font-bold max-w-md">
+        {strings.en.title}
+      </h1>
+      <p id="sound-text" class="max-w-md">{strings.en.text}</p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href={googlePlayLink} aria-label={baseConfig.ui.googlePlayAlt}>
+          <img
+            src="/stores/google-play.svg"
+            alt={baseConfig.ui.googlePlayAlt}
+            class="h-14"
+          />
+        </a>
+        <a href={appStoreLink} aria-label={baseConfig.ui.appStoreAlt}>
+          <img
+            src="/stores/app-store.svg"
+            alt={baseConfig.ui.appStoreAlt}
+            class="h-14"
+          />
+        </a>
+      </div>
+      <a href="/" class="link text-sm">sadtrombone.yapplic.com</a>
+    </main>
+    <script is:inline define:vars={{ strings }}>
+      var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+      var t = strings[lang];
+      if (t) {
+        document.documentElement.lang = lang;
+        document.getElementById("sound-title").textContent = t.title;
+        document.getElementById("sound-text").textContent = t.text;
+      }
+    </script>
+  </body>
+</html>

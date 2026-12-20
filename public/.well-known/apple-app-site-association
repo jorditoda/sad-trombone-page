@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5TBPWQQX3G.com.stormfkrs.sadtrombone"],
+        "components": [
+          {
+            "/": "/s/*",
+            "comment": "Sound links shared from the app: open the app on that sound."
+          }
+        ]
+      }
+    ]
+  }
+}
