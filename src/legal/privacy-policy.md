@@ -76,7 +76,7 @@ The App is not directed to children under 13, and we do not knowingly collect pe
 
 ## This website
 
-This website (sadtrombone.yapplic.com) has no analytics, ads or tracking cookies. It only saves your light/dark theme and language choice in your browser. It is hosted on GitHub Pages, which may log IP addresses for security ([GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)).
+This website (sadtrombone.yapplic.com) has no analytics, ads or tracking cookies. It only saves the language you pick in the menu, in your browser. It is hosted on GitHub Pages, which may log IP addresses for security ([GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)).
 
 ## Changes
 

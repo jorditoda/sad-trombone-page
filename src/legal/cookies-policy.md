@@ -4,12 +4,9 @@
 
 ## This website
 
-This website does not use cookies. It saves two small values in your browser's local storage, only to remember your choices:
+This website does not use cookies. It saves one small value in your browser's local storage, the language you picked in the menu, only to remember your choice.
 
-- your light or dark theme;
-- the language you picked in the menu.
-
-They are never sent to us or to anyone else. You can delete them by clearing your browser's site data.
+It is never sent to us or to anyone else. You can delete it by clearing your browser's site data.
 
 ## The Sad Trombone app
 
