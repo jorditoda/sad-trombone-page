@@ -1,0 +1,48 @@
+---
+import { strings, type Lang } from "../i18n/strings";
+import { googlePlayLink, site } from "../utils/site";
+
+interface Props {
+  lang: Lang;
+  /** Smaller badges (menu, footer). */
+  small?: boolean;
+  class?: string;
+}
+
+const { lang, small = false, class: className = "" } = Astro.props;
+const t = strings[lang];
+const size = small ? "h-11" : "h-12 sm:h-14";
+---
+
+<ul class:list={["flex flex-wrap items-center gap-3", className]}>
+  <li>
+    <a
+      href={googlePlayLink(lang)}
+      rel="noopener"
+      class="block transition hover:-translate-y-0.5"
+    >
+      <img
+        src="/stores/google-play.svg"
+        alt={t.badges.googlePlay}
+        width="180"
+        height="56"
+        class:list={[size, "w-auto"]}
+      />
+    </a>
+  </li>
+  <li>
+    <a
+      href={site.appStoreLink}
+      rel="noopener"
+      class="block transition hover:-translate-y-0.5"
+    >
+      <img
+        src="/stores/app-store.svg"
+        alt={t.badges.appStore}
+        width="180"
+        height="56"
+        class:list={[size, "w-auto"]}
+      />
+    </a>
+  </li>
+</ul>

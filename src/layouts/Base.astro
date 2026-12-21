@@ -1,0 +1,146 @@
+---
+import "../styles.css";
+import interWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import { getLocale, locales, type Lang } from "../i18n/strings";
+import { site } from "../utils/site";
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Lang;
+  /** Social card, relative to the site root. */
+  ogImage?: string;
+  ogAlt?: string;
+  noindex?: boolean;
+  /** Adds hreflang links to the four home pages. */
+  alternates?: boolean;
+  /** English home only: send first-time visitors to their language. */
+  autoLocale?: boolean;
+  jsonLd?: object;
+}
+
+const {
+  title,
+  description,
+  lang = "en",
+  ogImage = getLocale(lang).ogImage,
+  ogAlt = title,
+  noindex = false,
+  alternates = false,
+  autoLocale = false,
+  jsonLd,
+} = Astro.props;
+
+const locale = getLocale(lang);
+const base = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, base).href;
+const socialImage = new URL(ogImage, base).href;
+const localePaths = Object.fromEntries(
+  locales.map((l) => [l.lang.slice(0, 2), l.path]),
+);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script is:inline define:vars={{ autoLocale, localePaths }}>
+      // English home only: on a first visit, open the page in the browser
+      // language (es, ca, pt). A language picked in the menu always wins.
+      try {
+        if (autoLocale) {
+          const picked = localStorage.getItem("lang");
+          const browser = (navigator.languages || [navigator.language])
+            .map((l) => (l || "").slice(0, 2).toLowerCase())
+            .find((l) => l in localePaths);
+          const target = picked || (browser && localePaths[browser]);
+          if (target && target !== "/") location.replace(target);
+        }
+      } catch (e) {
+        // localStorage blocked: stay on the English page.
+      }
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {
+      alternates &&
+        locales.map((l) => (
+          <link
+            rel="alternate"
+            hreflang={l.lang}
+            href={new URL(l.path, base).href}
+          />
+        ))
+    }
+    {
+      alternates && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={new URL("/", base).href}
+        />
+      )
+    }
+    <link
+      rel="preload"
+      href={interWoff2}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#FFD54A" />
+    <!-- iOS Safari "Open in App Store" banner -->
+    <meta name="apple-itunes-app" content={`app-id=${site.appStoreId}`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={locale.ogLocale} />
+    {
+      alternates &&
+        locales
+          .filter((l) => l.lang !== lang)
+          .map((l) => (
+            <meta property="og:locale:alternate" content={l.ogLocale} />
+          ))
+    }
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    {
+      jsonLd && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(jsonLd)}
+        />
+      )
+    }
+  </head>
+  <body>
+    <slot />
+    <script is:inline>
+      // Remember the language picked in the menu (see autoLocale above).
+      document.addEventListener("click", function (event) {
+        var link =
+          event.target.closest && event.target.closest("[data-lang-link]");
+        if (!link) return;
+        try {
+          localStorage.setItem("lang", link.getAttribute("data-lang-link"));
+        } catch (e) {}
+      });
+    </script>
+  </body>
+</html>

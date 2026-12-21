@@ -1,0 +1,253 @@
+---
+import Phone from "./Phone.astro";
+import StoreBadges from "./StoreBadges.astro";
+import { getLocale, soundEmojis, strings, type Lang } from "../i18n/strings";
+import { site } from "../utils/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = strings[lang];
+const captures = getLocale(lang).captures;
+const shots = ["1-boto", "2-situacio", "3-compartir"];
+// "*text*" in the hero title is highlighted.
+const [before, mark, after] = t.hero.title.split("*");
+---
+
+<main>
+  <!-- Hero -->
+  <section
+    class="relative overflow-hidden bg-gradient-to-b from-sun-300 via-sun-400 to-sun-500"
+  >
+    <div
+      class="container-page grid items-center gap-12 pb-20 pt-10 md:grid-cols-[1.15fr_1fr] md:pb-28 md:pt-16"
+    >
+      <div>
+        <p
+          class="inline-block rounded-full bg-ink/10 px-4 py-1 text-sm font-bold"
+        >
+          {t.hero.kicker}
+        </p>
+        <h1
+          class="mt-5 text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
+        >
+          {before}<span class="relative whitespace-nowrap"
+            ><span
+              class="absolute inset-x-0 bottom-1 -z-0 h-4 -rotate-1 rounded bg-white/60 md:h-5"
+              aria-hidden="true"></span><span class="relative">{mark}</span
+            ></span
+          >{after}
+        </h1>
+        <p class="mt-5 max-w-xl text-lg font-medium text-ink-soft md:text-xl">
+          {t.hero.subtitle}
+        </p>
+        <div class="mt-8 flex flex-col items-start gap-5">
+          <button
+            type="button"
+            id="play-sound"
+            class="btn-ink group text-lg shadow-card"
+            data-playing={t.hero.playing}
+            data-label={t.hero.play}
+          >
+            <span
+              class="grid h-8 w-8 place-items-center rounded-full bg-sun-300 text-ink"
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="h-4 w-4 translate-x-px"
+                fill="currentColor"><path d="M8 5v14l11-7z"></path></svg
+              >
+            </span>
+            <span data-text>{t.hero.play}</span>
+          </button>
+          <StoreBadges lang={lang} />
+          <p class="text-sm font-semibold text-ink-soft">{t.hero.note}</p>
+        </div>
+      </div>
+      <Phone alt={t.phoneAlt} />
+    </div>
+    <audio id="sad-trombone" src={site.sound} preload="none"></audio>
+  </section>
+
+  <!-- Use cases -->
+  <section class="container-page py-20 md:py-28" aria-labelledby="uses-title">
+    <h2 id="uses-title" class="h-section text-center">{t.uses.title}</h2>
+    <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        t.uses.items.map(([emoji, title, text]) => (
+          <li class="rounded-3xl bg-white p-6 shadow-card">
+            <span class="text-4xl" aria-hidden="true">
+              {emoji}
+            </span>
+            <h3 class="mt-4 text-lg font-extrabold leading-tight">{title}</h3>
+            <p class="mt-2 text-ink-soft">{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- How it works: the store screenshots of this language -->
+  <section class="bg-sun-100 py-20 md:py-28" aria-labelledby="how-title">
+    <div class="container-page">
+      <h2 id="how-title" class="h-section text-center">{t.how.title}</h2>
+      <p class="mt-3 text-center text-lg text-ink-soft">{t.how.subtitle}</p>
+      <ol class="mt-12 grid gap-10 md:grid-cols-3">
+        {
+          t.how.steps.map(([title, text], i) => (
+            <li class="text-center">
+              <img
+                src={`/captures/${captures}/${shots[i]}.webp`}
+                alt={`${t.screenshotAlt}: ${title}`}
+                width="540"
+                height="960"
+                loading="lazy"
+                decoding="async"
+                class="mx-auto w-full max-w-[260px] rounded-[2rem] shadow-card"
+              />
+              <p class="mt-6 flex items-center justify-center gap-3 text-xl font-extrabold">
+                <span class="grid h-8 w-8 place-items-center rounded-full bg-ink text-sm text-sun-300">
+                  {i + 1}
+                </span>
+                {title}
+              </p>
+              <p class="mt-2 text-ink-soft">{text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Sounds -->
+  <section
+    id="sounds"
+    class="container-page py-20 md:py-28"
+    aria-labelledby="sounds-title"
+  >
+    <h2 id="sounds-title" class="h-section text-center">{t.sounds.title}</h2>
+    <p class="mx-auto mt-3 max-w-2xl text-center text-lg text-ink-soft">
+      {t.sounds.subtitle}
+    </p>
+    <ul class="mt-12 flex flex-wrap justify-center gap-3">
+      {
+        t.sounds.names.map((name, i) => (
+          <li
+            class:list={[
+              "flex items-center gap-2 rounded-full px-5 py-3 font-bold shadow-card",
+              i === 0 ? "bg-ink text-sun-300" : "bg-white",
+            ]}
+          >
+            <span aria-hidden="true">{soundEmojis[i]}</span>
+            {name}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Features -->
+  <section class="bg-white py-20 md:py-28" aria-labelledby="features-title">
+    <div class="container-page">
+      <h2 id="features-title" class="h-section text-center">
+        {t.features.title}
+      </h2>
+      <ul class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          t.features.items.map(([emoji, title, text]) => (
+            <li class="text-center">
+              <span
+                class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-sun-200 text-3xl"
+                aria-hidden="true"
+              >
+                {emoji}
+              </span>
+              <h3 class="mt-4 text-lg font-extrabold">{title}</h3>
+              <p class="mt-1 text-ink-soft">{text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section
+    id="faq"
+    class="container-page max-w-3xl py-20 md:py-28"
+    aria-labelledby="faq-title"
+  >
+    <h2 id="faq-title" class="h-section text-center">{t.faq.title}</h2>
+    <div class="mt-10 space-y-3">
+      {
+        t.faq.items.map(([question, answer], i) => (
+          <details
+            class="group rounded-2xl bg-white p-5 shadow-card"
+            open={i === 0}
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
+              <h3>{question}</h3>
+              <span
+                class="text-2xl transition group-open:rotate-45"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <p class="mt-3 text-ink-soft">{answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section id="download" class="px-5 pb-20 md:pb-28">
+    <div
+      class="mx-auto grid max-w-6xl items-center gap-10 overflow-hidden rounded-[2.5rem] bg-ink px-8 py-12 text-cream md:grid-cols-[1fr_auto] md:px-14 md:py-16"
+    >
+      <div>
+        <h2 class="text-3xl font-black tracking-tight text-sun-300 md:text-5xl">
+          {t.cta.title}
+        </h2>
+        <p class="mt-3 text-lg text-cream/80">{t.cta.subtitle}</p>
+        <StoreBadges lang={lang} class="mt-8" />
+      </div>
+      <figure class="hidden text-center md:block">
+        <img
+          src="/qr-app.svg"
+          alt=""
+          width="160"
+          height="160"
+          loading="lazy"
+          class="mx-auto h-40 w-40 rounded-2xl bg-white p-3"
+        />
+        <figcaption class="mt-3 max-w-[11rem] text-sm text-cream/70">
+          {t.cta.qr}
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<script is:inline>
+  // "Play the sound": plays the real sad trombone from the app.
+  (function () {
+    var button = document.getElementById("play-sound");
+    var audio = document.getElementById("sad-trombone");
+    if (!button || !audio) return;
+    var text = button.querySelector("[data-text]");
+    button.addEventListener("click", function () {
+      audio.currentTime = 0;
+      var playing = audio.play();
+      text.textContent = button.dataset.playing;
+      if (playing && playing.catch) playing.catch(function () {});
+    });
+    audio.addEventListener("ended", function () {
+      text.textContent = button.dataset.label;
+    });
+  })();
+</script>

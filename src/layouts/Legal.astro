@@ -1,0 +1,29 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { legalJsonLd } from "../utils/seo";
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Short name for the breadcrumb. */
+  name: string;
+}
+
+const { title, description, name } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+---
+
+<!-- Legal pages are English-only. -->
+<Base title={title} description={description} jsonLd={legalJsonLd(url, name)}>
+  <Header lang="en" />
+  <main class="container-page py-12 md:py-20">
+    <article
+      class="prose prose-lg mx-auto max-w-3xl rounded-[2rem] bg-white p-6 shadow-card prose-headings:font-black prose-headings:tracking-tight prose-a:text-ink md:p-12"
+    >
+      <slot />
+    </article>
+  </main>
+  <Footer lang="en" />
+</Base>

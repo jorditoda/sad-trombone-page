@@ -1,0 +1,82 @@
+---
+import { locales, strings, type Lang } from "../i18n/strings";
+import { site } from "../utils/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = strings[lang];
+---
+
+<footer class="bg-ink text-cream/80">
+  <div class="container-page grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr]">
+    <div>
+      <p class="flex items-center gap-2 text-lg font-black text-sun-300">
+        <img
+          src="/logo.png"
+          alt=""
+          width="36"
+          height="36"
+          class="h-9 w-9"
+          loading="lazy"
+        />
+        {t.appName}
+      </p>
+      <p class="mt-3 max-w-xs">{t.footer.tagline}</p>
+    </div>
+    <nav aria-label={t.nav.language}>
+      <p class="font-bold text-cream">{t.nav.language}</p>
+      <ul class="mt-3 space-y-2">
+        {
+          locales.map((l) => (
+            <li>
+              <a
+                href={l.path}
+                hreflang={l.lang}
+                lang={l.lang}
+                data-lang-link={l.path}
+                aria-current={l.lang === lang ? "page" : undefined}
+                class:list={[
+                  "hover:text-sun-300",
+                  l.lang === lang && "font-bold text-cream",
+                ]}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <nav aria-label="Legal">
+      <ul class="space-y-2">
+        <li>
+          <a href="/privacy-policy" class="hover:text-sun-300"
+            >{t.footer.privacy}</a
+          >
+        </li>
+        <li>
+          <a href="/terms-and-conditions" class="hover:text-sun-300"
+            >{t.footer.terms}</a
+          >
+        </li>
+        <li>
+          <a href="/cookies-policy" class="hover:text-sun-300"
+            >{t.footer.cookies}</a
+          >
+        </li>
+        <li>
+          <a href={`mailto:${site.email}`} class="hover:text-sun-300">
+            {t.footer.contact}: {site.email}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <p class="container-page border-t border-cream/10 py-6 text-sm text-cream/60">
+    © {new Date().getFullYear()}
+    {site.publisher}. {t.footer.rights}.
+  </p>
+</footer>

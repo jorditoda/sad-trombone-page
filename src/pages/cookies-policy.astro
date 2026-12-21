@@ -1,20 +1,12 @@
 ---
-import CookiesPolicyPage from "@modules/cookiesPolicy";
-import Layout from "Layout.astro";
-import { getConfig } from "utils/i18n";
-
-const config = getConfig("en");
+import Legal from "../layouts/Legal.astro";
+import { Content } from "../legal/cookies-policy.md";
 ---
 
-<Layout
-  backgroundGrid={config.backgroundGrid}
-  breadcrumb={{ name: "Cookies Policy" }}
-  forceTheme={config.forceTheme}
-  logo={config.logo}
-  name={config.name}
-  ogImage={config.ogImage}
-  seo={config.cookiesPolicy.seo}
-  theme={config.theme}
+<Legal
+  title="Cookies Policy — Sad Trombone"
+  description="How the Sad Trombone website and app use cookies and similar technologies."
+  name="Cookies Policy"
 >
-  <CookiesPolicyPage client:load config={config} />
-</Layout>
+  <Content />
+</Legal>

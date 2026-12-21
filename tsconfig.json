@@ -3,13 +3,7 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "react",
-    "resolveJsonModule": true,
-    "baseUrl": "./src",
-    "paths": {
-      "@modules/*": ["modules/*"],
-      "@styles/*": ["styles/*"],
-      "@components/*": ["components/*"]
-    }
+    "resolveJsonModule": true
   },
   // Do not lint the build output: it used to add ~100 hints from minified
   // bundles every time a local build existed.

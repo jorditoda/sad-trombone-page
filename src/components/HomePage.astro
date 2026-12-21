@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import Footer from "./Footer.astro";
+import Header from "./Header.astro";
+import Home from "./Home.astro";
+import { getLocale, strings, type Lang } from "../i18n/strings";
+import { homeJsonLd } from "../utils/seo";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = strings[lang];
+const locale = getLocale(lang);
+const base = Astro.site ?? Astro.url;
+const url = new URL(locale.path, base).href;
+const jsonLd = homeJsonLd({
+  lang,
+  t,
+  url,
+  image: new URL(locale.ogImage, base).href,
+  screenshots: ["1-boto", "2-situacio", "3-compartir"].map(
+    (s) => new URL(`/captures/${locale.captures}/${s}.webp`, base).href,
+  ),
+});
+---
+
+<Base
+  title={t.seo.title}
+  description={t.seo.description}
+  lang={lang}
+  ogAlt={t.ogAlt}
+  alternates
+  autoLocale={lang === "en"}
+  jsonLd={jsonLd}
+>
+  <Header lang={lang} sections />
+  <Home lang={lang} />
+  <Footer lang={lang} />
+</Base>

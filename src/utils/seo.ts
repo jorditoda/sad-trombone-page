@@ -1,83 +1,99 @@
 /**
  * JSON-LD structured data.
  *
- * Only facts that are actually known about the app are declared:
- *   · price 0 (free on Google Play and the App Store)
- *   · downloadUrl / installUrl taken from the config (the real store links)
- *
- * `aggregateRating` and `softwareVersion` are intentionally NOT included:
- * there is no verified data for them, and inventing values is against
+ * Only facts that are actually known about the app are declared: free on
+ * Google Play and the App Store, Android and iOS, the real store links and
+ * screenshots. `aggregateRating` and `softwareVersion` are intentionally left
+ * out: there is no verified data for them, and inventing values is against
  * Google's structured data guidelines.
  */
-import type { TemplateConfig } from "./configType";
+import type { Lang, Strings } from "../i18n/strings";
+import { site } from "./site";
 
-export const APP = {
-  name: "Sad Trombone",
-  price: "0",
-  priceCurrency: "EUR",
-  category: "EntertainmentApplication",
-  operatingSystem: "Android, iOS",
-  /** Publisher, from the "Yapplic" branding used in the legal pages. */
-  publisher: "Yapplic",
-} as const;
-
-interface JsonLdOptions {
-  config: TemplateConfig;
-  /** Canonical, already absolute URL of the current page. */
+interface HomeOptions {
+  lang: Lang;
+  t: Strings;
+  /** Absolute URL of the page. */
   url: string;
-  /** Adds a BreadcrumbList block on the legal pages. */
-  breadcrumb?: { name: string }[];
+  /** Absolute URLs. */
+  image: string;
+  screenshots: string[];
 }
 
-export function buildJsonLd({ config, url, breadcrumb }: JsonLdOptions) {
-  const image = new URL(config.ogImage, url).href;
-  const base = url.replace(/\/[^/]*\/?$/, "/");
+const publisher = {
+  "@type": "Organization",
+  "@id": `${site.url}/#publisher`,
+  name: site.publisher,
+  email: site.email,
+  url: `${site.url}/`,
+};
 
-  const graph: Record<string, unknown>[] = [
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${base}#app`,
-      name: APP.name,
-      applicationCategory: APP.category,
-      operatingSystem: APP.operatingSystem,
-      description: config.seo.description,
-      url: base,
-      inLanguage: config.lang,
-      image,
-      downloadUrl: config.googlePlayLink,
-      installUrl: config.appStoreLink,
-      offers: {
-        "@type": "Offer",
-        price: APP.price,
-        priceCurrency: APP.priceCurrency,
-        availability: "https://schema.org/InStock",
-      },
-      author: {
-        "@type": "Organization",
-        name: APP.publisher,
-        url: base,
-      },
-    },
-  ];
-
-  if (breadcrumb?.length) {
-    graph.push({
-      "@type": "BreadcrumbList",
-      "@id": `${url}#breadcrumb`,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: base },
-        ...breadcrumb.map((item, index) => ({
-          "@type": "ListItem",
-          position: index + 2,
-          name: item.name,
-          item: url,
-        })),
-      ],
-    });
-  }
-
+export function homeJsonLd({ lang, t, url, image, screenshots }: HomeOptions) {
   return {
     "@context": "https://schema.org",
-    "@graph": graph,
+    "@graph": [
+      publisher,
+      {
+        "@type": "WebSite",
+        "@id": `${url}#website`,
+        url,
+        name: t.appName,
+        inLanguage: lang,
+        publisher: { "@id": publisher["@id"] },
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": `${url}#app`,
+        name: t.appName,
+        alternateName: site.name,
+        description: t.seo.description,
+        inLanguage: lang,
+        url,
+        image,
+        screenshot: screenshots,
+        applicationCategory: "EntertainmentApplication",
+        operatingSystem: "Android, iOS",
+        downloadUrl: [site.googlePlayLink, site.appStoreLink],
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "EUR",
+          availability: "https://schema.org/InStock",
+        },
+        publisher: { "@id": publisher["@id"] },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        inLanguage: lang,
+        mainEntity: t.faq.items.map(([question, answer]) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
+      },
+    ],
+  };
+}
+
+export function legalJsonLd(url: string, name: string) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      publisher,
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: site.name,
+            item: `${site.url}/`,
+          },
+          { "@type": "ListItem", position: 2, name, item: url },
+        ],
+      },
+    ],
   };
 }

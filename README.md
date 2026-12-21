@@ -1,10 +1,14 @@
 # Sad Trombone — Landing Page
 
 Landing page for **Sad Trombone**, an Android and iOS app that plays the classic
-sad trombone _wah-wah-wah_ sound on demand. The home page is available in
-English (`/`), Spanish (`/es/`), Catalan (`/ca/`) and Brazilian Portuguese
-(`/pt-br/`); legal pages are English-only. Built with **Astro 4 + React +
-Tailwind CSS + daisyUI** and deployed to GitHub Pages.
+sad trombone _wah-wah-wah_ sound on demand. Built with **Astro 4 + Tailwind
+CSS** (no client framework: the pages ship almost no JavaScript) and deployed
+to GitHub Pages.
+
+The home page is available in English (`/`), Spanish (`/es/`), Catalan
+(`/ca/`) and Brazilian Portuguese (`/pt-br/`); legal pages are English-only.
+`/s/<sound>/` are the pages behind the links shared from the app, and `/app`
+sends phones to their store.
 
 Live site: <https://sadtrombone.yapplic.com>
 
@@ -22,32 +26,29 @@ Requires Node 22 and pnpm 9.15.9 (pinned via `packageManager`).
 
 ## Content
 
-English copy, links and SEO metadata live in `src/utils/config.ts`.
-Translations of the home page live in `src/utils/i18n.ts`, which builds the
-config of each language with `getConfig(lang)`. The copy follows the Google
-Play / App Store listing of each language.
+- `src/i18n/strings.ts`: every translated string (home page in 4 languages).
+- `src/utils/site.ts`: store links, app ids and contact.
+- `src/legal/*.md`: privacy policy, terms and cookies policy (English).
+- `src/utils/sounds.ts`: sounds that can be shared from the app as a link.
 
 ## Structure
 
 ```text
 src/
-├── Layout.astro        # <head>: canonical, OG/Twitter, JSON-LD, icons
-├── pages/              # index, [lang]/index (es, ca, pt-br), app (noindex redirect), 3 legal pages
-├── modules/            # page-level React modules (home, policies)
-├── components/         # shared React components (navbar, footer, ...)
-└── utils/
-    ├── config.ts       # English content (edit here)
-    ├── i18n.ts         # es / ca / pt-BR translations + getConfig()
-    ├── configType.ts   # config types
-    └── seo.ts          # JSON-LD builder (SoftwareApplication + breadcrumbs)
+├── layouts/Base.astro  # <head>: canonical, hreflang, OG/Twitter, JSON-LD
+├── layouts/Legal.astro # legal pages
+├── components/         # Header, Footer, Home, Phone, StoreBadges
+├── pages/              # index, [lang]/, s/[slug], app, 404, legal pages
+├── i18n/strings.ts
+├── legal/*.md
+└── utils/              # site.ts, seo.ts (JSON-LD), sounds.ts
 public/
-├── screens/            # raw app screens (hero + banner)
-├── captures/<lang>/    # localized store screenshots (How it works)
-├── app-ads.txt         # AdMob authorized sellers
-├── og.png              # 1200×630 social card
-├── favicon.png         # 32×32
-├── apple-touch-icon.png# 180×180
-└── robots.txt
+├── og/<lang>.png       # 1200×630 social card per language
+├── captures/<lang>/    # store screenshots per language
+├── screens/            # raw app screens
+├── audio/              # the sad trombone sound (from the app)
+├── qr-app.svg          # QR code to /app
+└── app-ads.txt         # AdMob authorized sellers
 ```
 
 ## SEO

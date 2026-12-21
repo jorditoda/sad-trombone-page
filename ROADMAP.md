@@ -8,7 +8,8 @@ prior context.
 
 **Progress:** Phase 0 ✅ (5/5) · Phase 1 ✅ (5/5) · Phase 2 ✅ (3/3) ·
 Phase 3 ✅ (3/3) · Phase 4 ✅ (4/4) · Phase 5 ✅ (3/3) · Phase 6 ✅ (5/5) ·
-Phase 7 ✅ (4/4) · Phase 8 ✅ (5/5)
+Phase 7 ✅ (4/4) · Phase 8 ✅ (5/5) ·
+Phase 9 ✅ (redesign)
 
 **Global Definition of Done (applies to every epic):**
 
@@ -429,6 +430,25 @@ basis, rights, transfers and the AEPD. Removed services the app does not use
 (Crashlytics, OneSignal, RevenueCat) and false claims (accounts, marketing
 emails, location sharing). Cookies policy now covers the website (no
 cookies) and the app's identifiers. Terms cleaned up, Apple EULA added.
+
+---
+
+# PHASE 9 — Redesign ✅ COMPLETED (2026-12)
+
+- Visual identity of the store screenshots (yellow → orange, dark brown, Inter
+  Black, floating "wah"), instead of the template's blue daisyUI theme.
+- Rebuilt in pure Astro: React, framer-motion, react-markdown, daisyUI and
+  Sass removed. Pages ship only three tiny inline scripts (language
+  redirect, language memory, play button).
+- Home sections: hero with a "Play the sound" button (real sound from the
+  app), use cases, how it works (localized store screenshots), the 10 sounds,
+  features, FAQ, download band with a QR code to `/app`.
+- SEO: keyword-led titles/H1 per language ("sad trombone sound"), more
+  indexable copy, JSON-LD `MobileApplication` + `WebSite` + `FAQPage` +
+  `Organization`, `og:locale:alternate`, one social card per language,
+  sitemap with hreflang alternates, `/s/`, `/app` and `/404` kept out.
+- New 404 page; `/app` is now a plain inline redirect (QR campaign `qr`).
+- Legal pages rendered from Markdown files (`src/legal/`).
 
 ---
 

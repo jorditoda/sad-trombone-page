@@ -1,38 +1,40 @@
 import defaultTheme from "tailwindcss/defaultTheme";
-import config from "./src/utils/config";
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
+  content: ["./src/**/*.{astro,html,js,ts,md}"],
   theme: {
-    screens: {
-      "3xs": "350px",
-      "2xs": "400px",
-      xs: "475px",
-      ...defaultTheme.screens,
-    },
     extend: {
-      fontFamily: {
-        sketch: ["CabinSketch", ...defaultTheme.fontFamily.mono],
-        sans: ["Rowdies", ...defaultTheme.fontFamily.sans],
+      // Same palette as the store screenshots: warm yellow to orange, with a
+      // dark brown for text.
+      colors: {
+        cream: "#FFF8E6",
+        sun: {
+          100: "#FFF1C2",
+          200: "#FFE38A",
+          300: "#FFD54A",
+          400: "#FFC531",
+          500: "#F5A623",
+          600: "#E08A0B",
+        },
+        ink: { DEFAULT: "#2A1A0E", soft: "#5C4430", muted: "#8A6E52" },
+        chat: "#2E7D32",
       },
-      animation: {
-        "meteor-effect": "meteor 5s linear infinite",
+      fontFamily: {
+        sans: ["Inter Variable", ...defaultTheme.fontFamily.sans],
+      },
+      boxShadow: {
+        phone: "0 30px 60px -20px rgba(120, 70, 0, 0.45)",
+        card: "0 10px 30px -12px rgba(120, 70, 0, 0.25)",
       },
       keyframes: {
-        meteor: {
-          "0%": { transform: "rotate(215deg) translateX(0)", opacity: "1" },
-          "70%": { opacity: "1" },
-          "100%": {
-            transform: "rotate(215deg) translateX(-500px)",
-            opacity: "0",
-          },
+        wobble: {
+          "0%, 100%": { transform: "rotate(-4deg)" },
+          "50%": { transform: "rotate(4deg) translateY(-4px)" },
         },
       },
+      animation: { wobble: "wobble 3s ease-in-out infinite" },
     },
   },
-  plugins: [require("daisyui"), require("@tailwindcss/typography")],
-  daisyui: {
-    themes: ["dark", config.theme],
-  },
+  plugins: [require("@tailwindcss/typography")],
 };
