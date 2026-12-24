@@ -102,6 +102,7 @@ export type Strings = {
     cookies: string;
     contact: string;
     rights: string;
+    moreApps: string;
   };
   screenshotAlt: string;
   phoneAlt: string;
@@ -235,6 +236,7 @@ const en: Strings = {
     cookies: "Cookies policy",
     contact: "Contact",
     rights: "All rights reserved",
+    moreApps: "More apps by Yapplic",
   },
   screenshotAlt: "Sad Trombone app screenshot",
   phoneAlt:
@@ -367,6 +369,7 @@ const es: Strings = {
     cookies: "Cookies (EN)",
     contact: "Contacto",
     rights: "Todos los derechos reservados",
+    moreApps: "Más apps de Yapplic",
   },
   screenshotAlt: "Captura de la app Trombón triste",
   phoneAlt:
@@ -498,6 +501,7 @@ const ca: Strings = {
     cookies: "Galetes (EN)",
     contact: "Contacte",
     rights: "Tots els drets reservats",
+    moreApps: "Més apps de Yapplic",
   },
   screenshotAlt: "Captura de l'app Trombó trist",
   phoneAlt:
@@ -633,6 +637,7 @@ const pt: Strings = {
     cookies: "Cookies (EN)",
     contact: "Contato",
     rights: "Todos os direitos reservados",
+    moreApps: "Mais apps da Yapplic",
   },
   screenshotAlt: "Captura do app Trombone triste",
   phoneAlt:
