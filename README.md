@@ -1,7 +1,7 @@
 # Sad Trombone — Landing Page
 
 Landing page for **Sad Trombone**, an Android and iOS app that plays the classic
-sad trombone _wah-wah-wah_ sound on demand. Built with **Astro 4 + Tailwind
+sad trombone _wah-wah-wah_ sound on demand. Built with **Astro 7 + Tailwind
 CSS** (no client framework: the pages ship almost no JavaScript) and deployed
 to GitHub Pages.
 
@@ -58,8 +58,6 @@ public/
 - Each page passes explicit `seo` props (title, description) plus an optional
   breadcrumb to `Layout.astro`, which renders canonical/OG/Twitter tags and
   JSON-LD.
-- The sitemap integration is **pinned to `3.2.1`**: 3.3+ targets the Astro 5
-  routing API and breaks the build on Astro 4. Revisit on the Astro 5 upgrade.
 
 ## Deployment
 
